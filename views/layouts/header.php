@@ -2,6 +2,11 @@
 
 // Cada página puede definir su título antes de cargar el encabezado.
 $tituloPagina = $tituloPagina ?? 'Reciclaje Cartago';
+
+// Identificamos la página actual para resaltar su enlace en el menú.
+$rutaActual = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$esInicio = $rutaActual === '/' || $rutaActual === '/index.php';
+$esCatalogo = $rutaActual === '/puntos-acopio.php';
 ?>
 
 <!DOCTYPE html>
@@ -12,7 +17,7 @@ $tituloPagina = $tituloPagina ?? 'Reciclaje Cartago';
 
     <title><?= htmlspecialchars($tituloPagina, ENT_QUOTES, 'UTF-8') ?></title>
 
-    <!-- Usamos el símbolo del proyecto como icono de la pestaña. -->
+    <!-- Símbolo del proyecto que aparece en la pestaña del navegador. -->
     <link rel="icon" type="image/png" href="/public/img/logo.png">
 
     <!-- Bootstrap proporciona la distribución y el menú para celulares. -->
@@ -27,7 +32,7 @@ $tituloPagina = $tituloPagina ?? 'Reciclaje Cartago';
 
 <body class="d-flex flex-column min-vh-100">
 
-    <!-- Permite acceder directamente al contenido usando el teclado. -->
+    <!-- Permite saltar al contenido al navegar con el teclado. -->
     <a
         class="visually-hidden-focusable position-absolute bg-white p-3"
         href="#contenido-principal"
@@ -35,12 +40,11 @@ $tituloPagina = $tituloPagina ?? 'Reciclaje Cartago';
         Ir al contenido principal
     </a>
 
-    <!-- Encabezado y navegación compartidos por las páginas. -->
+    <!-- Navegación compartida por las páginas del sitio. -->
     <header class="border-bottom bg-white sticky-top">
         <nav class="navbar navbar-expand-lg py-3" aria-label="Navegación principal">
             <div class="container">
 
-                <!-- El texto identifica el sitio; el símbolo lo acompaña. -->
                 <a
                     class="navbar-brand text-success fw-bold d-flex align-items-center gap-2"
                     href="/"
@@ -55,7 +59,7 @@ $tituloPagina = $tituloPagina ?? 'Reciclaje Cartago';
                     <span>Reciclaje Cartago</span>
                 </a>
 
-                <!-- En pantallas pequeñas, este botón despliega el menú. -->
+                <!-- Abre y cierra el menú en pantallas pequeñas. -->
                 <button
                     class="navbar-toggler"
                     type="button"
@@ -70,13 +74,25 @@ $tituloPagina = $tituloPagina ?? 'Reciclaje Cartago';
 
                 <div class="collapse navbar-collapse" id="menuPrincipal">
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-                        <li class="nav-item">
-                            <a class="nav-link" href="/">Inicio</a>
-                        </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="/#servicios">
-                                Qué podrás hacer
+                            <a
+                                class="nav-link <?= $esInicio ? 'active fw-bold' : '' ?>"
+                                href="/"
+                                <?= $esInicio ? 'aria-current="page"' : '' ?>
+                            >
+                                Inicio
+                            </a>
+                        </li>
+
+                        <!-- Acceso al catálogo conectado con MySQL. -->
+                        <li class="nav-item">
+                            <a
+                                class="nav-link <?= $esCatalogo ? 'active fw-bold' : '' ?>"
+                                href="/puntos-acopio.php"
+                                <?= $esCatalogo ? 'aria-current="page"' : '' ?>
+                            >
+                                Puntos de acopio
                             </a>
                         </li>
 
@@ -91,6 +107,7 @@ $tituloPagina = $tituloPagina ?? 'Reciclaje Cartago';
                                 Cómo separar
                             </a>
                         </li>
+
                     </ul>
                 </div>
 
@@ -98,5 +115,5 @@ $tituloPagina = $tituloPagina ?? 'Reciclaje Cartago';
         </nav>
     </header>
 
-    <!-- Aquí se insertará el contenido de cada página. -->
+    <!-- Aquí se inserta el contenido particular de cada página. -->
     <main id="contenido-principal" class="flex-grow-1">
