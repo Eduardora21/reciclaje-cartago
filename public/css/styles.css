@@ -1,0 +1,55 @@
+/* Colores principales que reutilizaremos en la interfaz. */
+:root {
+    --verde-principal: #146c43;
+    --verde-suave: #eaf5ee;
+    --texto-principal: #24352b;
+}
+
+/* Apariencia general del sitio. */
+body {
+    background-color: #f8faf9;
+    color: var(--texto-principal);
+}
+
+/* Sección de bienvenida. */
+.inicio-presentacion {
+    background-color: var(--verde-suave);
+    padding: 4rem 0;
+}
+
+.inicio-presentacion h1 {
+    max-width: 750px;
+    color: var(--verde-principal);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 700;
+}
+
+.inicio-presentacion .lead {
+    max-width: 650px;
+}
+
+/* Tarjetas que explican las funciones del proyecto. */
+.tarjeta-servicio {
+    height: 100%;
+    padding: 1.75rem;
+    background-color: #ffffff;
+    border: 1px solid #dce7df;
+    border-radius: 1rem;
+}
+
+.tarjeta-servicio h3 {
+    color: var(--verde-principal);
+    font-size: 1.25rem;
+}
+
+.tarjeta-servicio p {
+    margin-bottom: 0;
+    color: #526259;
+}
+
+/* Reducimos el espacio de la presentación en pantallas pequeñas. */
+@media (max-width: 575.98px) {
+    .inicio-presentacion {
+        padding: 2.5rem 0;
+    }
+}
