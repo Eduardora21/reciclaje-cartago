@@ -4,21 +4,26 @@ $tituloPagina = 'Puntos de acopio | Reciclaje Cartago';
 $puntos = [];
 $errorCarga = false;
 
+// Preparamos los valores de la base de datos para mostrarlos en HTML.
+function escapar(?string $valor): string
+{
+    return htmlspecialchars($valor ?? '', ENT_QUOTES, 'UTF-8');
+}
+
 try {
-    // Cargamos la conexión y el modelo que consulta los centros.
+    // Cargamos la conexión y consultamos centros con sus materiales.
     require_once __DIR__ . '/config/database.php';
     require_once __DIR__ . '/models/PuntoAcopio.php';
 
     $modelo = new PuntoAcopio($conexion);
     $puntos = $modelo->obtenerActivos();
 } catch (PDOException $error) {
-    // Diferenciamos un error de conexión de un catálogo sin registros.
+    // Guardamos el detalle técnico sin mostrarlo al visitante.
     error_log($error->getMessage());
     http_response_code(500);
     $errorCarga = true;
 }
 
-// Cargamos el encabezado después de procesar la consulta.
 require_once __DIR__ . '/views/layouts/header.php';
 ?>
 
@@ -33,13 +38,11 @@ require_once __DIR__ . '/views/layouts/header.php';
     </p>
 
     <?php if ($errorCarga): ?>
-        <!-- Informamos cuando la consulta no pudo completarse. -->
         <div class="alert alert-danger" role="alert">
             No pudimos cargar los puntos de acopio. Intenta nuevamente más tarde.
         </div>
 
     <?php elseif (empty($puntos)): ?>
-        <!-- Este mensaje aparece cuando aún no hay centros publicados. -->
         <div class="border rounded-4 bg-white p-4 p-md-5 text-center">
             <h2 class="h4 text-success">Estamos preparando el directorio</h2>
 
@@ -52,55 +55,156 @@ require_once __DIR__ . '/views/layouts/header.php';
     <?php else: ?>
         <div class="row g-4">
             <?php foreach ($puntos as $punto): ?>
-                <!-- Escapamos los datos para mostrarlos de forma segura. -->
+                <?php
+                // Preparamos el número para el enlace de llamada.
+                $numeroTelefono = preg_replace(
+                    '/[^0-9]/',
+                    '',
+                    $punto['telefono'] ?? ''
+                );
+
+                // Solo permitimos enlaces web válidos en el botón de fuente.
+                $fuenteUrl = $punto['fuente_url'] ?? '';
+                $esquema = strtolower(
+                    parse_url($fuenteUrl, PHP_URL_SCHEME) ?? ''
+                );
+
+                $fuenteValida = filter_var(
+                    $fuenteUrl,
+                    FILTER_VALIDATE_URL
+                ) && in_array($esquema, ['http', 'https'], true);
+
+                // Convertimos la fecha de consulta al formato día/mes/año.
+                $fechaConsulta = null;
+
+                if (!empty($punto['fecha_verificacion'])) {
+                    $fechaConsulta = DateTimeImmutable::createFromFormat(
+                        '!Y-m-d',
+                        $punto['fecha_verificacion']
+                    );
+                }
+                ?>
+
                 <div class="col-md-6 col-lg-4">
-                    <article class="tarjeta-servicio">
+                    <article class="tarjeta-servicio d-flex flex-column">
                         <h2 class="h5 text-success fw-bold">
-                            <?= htmlspecialchars(
-                                $punto['nombre'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
+                            <?= escapar($punto['nombre']) ?>
                         </h2>
 
                         <p class="mt-3">
-                            <?= htmlspecialchars(
-                                $punto['direccion'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
+                            <?= escapar($punto['direccion']) ?>
                         </p>
 
                         <?php if (!empty($punto['distrito'])): ?>
                             <p class="mt-3">
                                 <strong>Distrito:</strong>
-                                <?= htmlspecialchars(
-                                    $punto['distrito'],
-                                    ENT_QUOTES,
-                                    'UTF-8'
-                                ) ?>
+                                <?= escapar($punto['distrito']) ?>
                             </p>
                         <?php endif; ?>
 
                         <p class="mt-3">
                             <strong>Horario:</strong>
-                            <?= htmlspecialchars(
-                                $punto['horario'] ?? 'Consulta con el centro.',
-                                ENT_QUOTES,
-                                'UTF-8'
+                            <?= escapar(
+                                $punto['horario'] ?: 'Consulta con el centro.'
                             ) ?>
                         </p>
 
                         <?php if (!empty($punto['telefono'])): ?>
                             <p class="mt-3">
                                 <strong>Teléfono:</strong>
-                                <?= htmlspecialchars(
-                                    $punto['telefono'],
-                                    ENT_QUOTES,
-                                    'UTF-8'
-                                ) ?>
+                                <?= escapar($punto['telefono']) ?>
                             </p>
                         <?php endif; ?>
+
+                        <!-- Mostramos las categorías relacionadas con el centro. -->
+                        <div class="mt-4">
+                            <h3 class="h6 fw-bold">Materiales aceptados</h3>
+
+                            <?php if (empty($punto['materiales'])): ?>
+                                <p class="small">
+                                    Consulta los materiales directamente con el centro.
+                                </p>
+                            <?php else: ?>
+                                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-3">
+                                    <?php foreach ($punto['materiales'] as $material): ?>
+                                        <li>
+                                            <span class="badge rounded-pill text-bg-light border">
+                                                <?= escapar($material['nombre']) ?>
+                                            </span>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
+
+                                <!-- El visitante puede desplegar las condiciones. -->
+                                <details>
+                                    <summary class="text-success fw-semibold">
+                                        Consultar condiciones
+                                    </summary>
+
+                                    <ul class="small text-secondary mt-3 ps-3">
+                                        <?php foreach ($punto['materiales'] as $material): ?>
+                                            <li class="mb-2">
+                                                <strong>
+                                                    <?= escapar($material['nombre']) ?>:
+                                                </strong>
+                                                <?= escapar(
+                                                    $material['condiciones']
+                                                    ?: 'Consulta las condiciones con el centro.'
+                                                ) ?>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </details>
+                            <?php endif; ?>
+                        </div>
+
+                        <!-- Acciones disponibles para contactar y revisar la fuente. -->
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <?php if (strlen($numeroTelefono) === 8): ?>
+                                <a
+                                    class="btn btn-success"
+                                    href="tel:+506<?= escapar($numeroTelefono) ?>"
+                                    aria-label="<?= escapar(
+                                        'Llamar a ' . $punto['nombre']
+                                    ) ?>"
+                                >
+                                    Llamar al centro
+                                </a>
+                            <?php endif; ?>
+
+                            <?php if ($fuenteValida): ?>
+                                <a
+                                    class="btn btn-outline-success"
+                                    href="<?= escapar($fuenteUrl) ?>"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Consultar fuente
+                                    <span class="visually-hidden">
+                                        (abre en una nueva pestaña)
+                                    </span>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+
+                        <!-- La fecha indica cuándo revisamos la fuente publicada. -->
+                        <div class="border-top pt-3 mt-4">
+                            <?php if ($fechaConsulta): ?>
+                                <p class="small">
+                                    Fuente consultada el
+                                    <time datetime="<?= escapar(
+                                        $punto['fecha_verificacion']
+                                    ) ?>">
+                                        <?= $fechaConsulta->format('d/m/Y') ?>
+                                    </time>.
+                                </p>
+                            <?php endif; ?>
+
+                            <p class="small mt-2">
+                                Los horarios y las condiciones pueden cambiar.
+                                Confirma con el centro antes de tu visita.
+                            </p>
+                        </div>
                     </article>
                 </div>
             <?php endforeach; ?>
