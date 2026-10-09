@@ -1,55 +1,141 @@
-/* Colores principales que reutilizaremos en la interfaz. */
+/* Colores compartidos por las distintas pantallas del proyecto. */
 :root {
     --verde-principal: #146c43;
+    --verde-oscuro: #0f5132;
     --verde-suave: #eaf5ee;
     --texto-principal: #24352b;
+    --texto-secundario: #526259;
+    --borde-suave: #dce7df;
 }
 
-/* Apariencia general del sitio. */
+/* Apariencia general y desplazamiento hacia las secciones. */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
 body {
     background-color: #f8faf9;
     color: var(--texto-principal);
+    line-height: 1.65;
 }
 
-/* Sección de bienvenida. */
+/* Evitamos que el encabezado fijo cubra el destino de los enlaces. */
+section[id],
+main[id] {
+    scroll-margin-top: 110px;
+}
+
+/* Identidad y navegación del sitio. */
+.navbar-brand {
+    font-size: 1.15rem;
+}
+
+.navbar-brand img {
+    flex-shrink: 0;
+}
+
+.navbar .nav-link {
+    color: var(--texto-secundario);
+    font-weight: 500;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+    color: var(--verde-principal);
+}
+
+/* Botones con los colores propios del proyecto. */
+.btn-success {
+    --bs-btn-bg: var(--verde-principal);
+    --bs-btn-border-color: var(--verde-principal);
+    --bs-btn-hover-bg: var(--verde-oscuro);
+    --bs-btn-hover-border-color: var(--verde-oscuro);
+    --bs-btn-active-bg: var(--verde-oscuro);
+    --bs-btn-active-border-color: var(--verde-oscuro);
+
+    border-radius: 0.65rem;
+    font-weight: 600;
+}
+
+.btn-lg {
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+}
+
+/* Presentación principal de la página de inicio. */
 .inicio-presentacion {
     background-color: var(--verde-suave);
-    padding: 4rem 0;
+    padding: 5rem 0;
 }
 
 .inicio-presentacion h1 {
     max-width: 750px;
     color: var(--verde-principal);
     font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.15;
     font-weight: 700;
+    letter-spacing: -0.035em;
 }
 
 .inicio-presentacion .lead {
     max-width: 650px;
+    color: var(--texto-secundario);
 }
 
-/* Tarjetas que explican las funciones del proyecto. */
+/* Tarjetas informativas de las funciones del proyecto. */
 .tarjeta-servicio {
     height: 100%;
-    padding: 1.75rem;
+    padding: 2rem;
     background-color: #ffffff;
-    border: 1px solid #dce7df;
+    border: 1px solid var(--borde-suave);
     border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(15, 81, 50, 0.04);
 }
 
 .tarjeta-servicio h3 {
+    margin-bottom: 0.85rem;
     color: var(--verde-principal);
     font-size: 1.25rem;
+    font-weight: 700;
 }
 
 .tarjeta-servicio p {
     margin-bottom: 0;
-    color: #526259;
+    color: var(--texto-secundario);
 }
 
-/* Reducimos el espacio de la presentación en pantallas pequeñas. */
+/* Jerarquía de los títulos de las secciones. */
+#servicios h2,
+#como-funciona h2,
+#guia-reciclaje h2 {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    letter-spacing: -0.025em;
+}
+
+/* Hacemos visible el enlace de acceso rápido sobre el encabezado. */
+.visually-hidden-focusable:focus {
+    z-index: 1100;
+}
+
+/* Respetamos la preferencia de quienes evitan animaciones. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Ajustes para celulares. */
 @media (max-width: 575.98px) {
     .inicio-presentacion {
-        padding: 2.5rem 0;
+        padding: 3rem 0;
+    }
+
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .tarjeta-servicio {
+        padding: 1.5rem;
     }
 }
