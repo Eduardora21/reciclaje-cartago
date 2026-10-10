@@ -4,21 +4,21 @@ $tituloPagina = 'Puntos de acopio | Reciclaje Cartago';
 $puntos = [];
 $errorCarga = false;
 
-// Preparamos los valores de la base de datos para mostrarlos en HTML.
+// Convertimos los datos en texto seguro para mostrarlos en HTML.
 function escapar(?string $valor): string
 {
     return htmlspecialchars($valor ?? '', ENT_QUOTES, 'UTF-8');
 }
 
 try {
-    // Cargamos la conexión y consultamos centros con sus materiales.
+    // Cargamos la conexión y consultamos los centros con sus materiales.
     require_once __DIR__ . '/config/database.php';
     require_once __DIR__ . '/models/PuntoAcopio.php';
 
     $modelo = new PuntoAcopio($conexion);
     $puntos = $modelo->obtenerActivos();
 } catch (PDOException $error) {
-    // Guardamos el detalle técnico sin mostrarlo al visitante.
+    // Registramos el error sin mostrar detalles técnicos al visitante.
     error_log($error->getMessage());
     http_response_code(500);
     $errorCarga = true;
@@ -56,14 +56,14 @@ require_once __DIR__ . '/views/layouts/header.php';
         <div class="row g-4">
             <?php foreach ($puntos as $punto): ?>
                 <?php
-                // Preparamos el número para el enlace de llamada.
+                // Quitamos separadores para preparar el enlace telefónico.
                 $numeroTelefono = preg_replace(
                     '/[^0-9]/',
                     '',
                     $punto['telefono'] ?? ''
                 );
 
-                // Solo permitimos enlaces web válidos en el botón de fuente.
+                // Admitimos únicamente direcciones web válidas para la fuente.
                 $fuenteUrl = $punto['fuente_url'] ?? '';
                 $esquema = strtolower(
                     parse_url($fuenteUrl, PHP_URL_SCHEME) ?? ''
@@ -74,7 +74,7 @@ require_once __DIR__ . '/views/layouts/header.php';
                     FILTER_VALIDATE_URL
                 ) && in_array($esquema, ['http', 'https'], true);
 
-                // Convertimos la fecha de consulta al formato día/mes/año.
+                // Preparamos la fecha en que consultamos la fuente.
                 $fechaConsulta = null;
 
                 if (!empty($punto['fecha_verificacion'])) {
@@ -87,6 +87,24 @@ require_once __DIR__ . '/views/layouts/header.php';
 
                 <div class="col-md-6 col-lg-4">
                     <article class="tarjeta-servicio d-flex flex-column">
+
+                        <!-- Ilustración compartida; no representa el centro real. -->
+                        <figure class="mb-4">
+                            <img
+                                src="/public/img/punto-acopio-ilustracion.png"
+                                alt="Ilustración de un punto de acopio con recipientes para materiales separados."
+                                class="img-fluid rounded-3"
+                                width="1536"
+                                height="1024"
+                                loading="lazy"
+                            >
+
+                            <figcaption class="small text-secondary mt-2">
+                                Imagen ilustrativa generada con IA.
+                                No representa las instalaciones del centro.
+                            </figcaption>
+                        </figure>
+
                         <h2 class="h5 text-success fw-bold">
                             <?= escapar($punto['nombre']) ?>
                         </h2>
@@ -116,7 +134,7 @@ require_once __DIR__ . '/views/layouts/header.php';
                             </p>
                         <?php endif; ?>
 
-                        <!-- Mostramos las categorías relacionadas con el centro. -->
+                        <!-- Mostramos las categorías asociadas con el centro. -->
                         <div class="mt-4">
                             <h3 class="h6 fw-bold">Materiales aceptados</h3>
 
@@ -135,7 +153,7 @@ require_once __DIR__ . '/views/layouts/header.php';
                                     <?php endforeach; ?>
                                 </ul>
 
-                                <!-- El visitante puede desplegar las condiciones. -->
+                                <!-- Desplegamos las indicaciones de cada material. -->
                                 <details>
                                     <summary class="text-success fw-semibold">
                                         Consultar condiciones
@@ -158,7 +176,7 @@ require_once __DIR__ . '/views/layouts/header.php';
                             <?php endif; ?>
                         </div>
 
-                        <!-- Acciones disponibles para contactar y revisar la fuente. -->
+                        <!-- Enlaces para contactar al centro y consultar la fuente. -->
                         <div class="d-flex flex-wrap gap-2 mt-4">
                             <?php if (strlen($numeroTelefono) === 8): ?>
                                 <a
@@ -187,7 +205,7 @@ require_once __DIR__ . '/views/layouts/header.php';
                             <?php endif; ?>
                         </div>
 
-                        <!-- La fecha indica cuándo revisamos la fuente publicada. -->
+                        <!-- La fecha corresponde a la consulta del directorio. -->
                         <div class="border-top pt-3 mt-4">
                             <?php if ($fechaConsulta): ?>
                                 <p class="small">
@@ -205,6 +223,7 @@ require_once __DIR__ . '/views/layouts/header.php';
                                 Confirma con el centro antes de tu visita.
                             </p>
                         </div>
+
                     </article>
                 </div>
             <?php endforeach; ?>
