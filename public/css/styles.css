@@ -1,4 +1,4 @@
-/* Colores compartidos por las distintas pantallas del proyecto. */
+/* Paleta compartida por todas las páginas. */
 :root {
     --verde-principal: #146c43;
     --verde-oscuro: #0f5132;
@@ -8,7 +8,7 @@
     --borde-suave: #dce7df;
 }
 
-/* Apariencia general y desplazamiento hacia las secciones. */
+/* Apariencia general y navegación entre secciones. */
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 110px;
@@ -20,13 +20,12 @@ body {
     line-height: 1.65;
 }
 
-/* Evitamos que el encabezado fijo cubra el destino de los enlaces. */
 section[id],
 main[id] {
     scroll-margin-top: 110px;
 }
 
-/* Identidad y navegación del sitio. */
+/* Encabezado compartido. */
 .navbar-brand {
     font-size: 1.15rem;
 }
@@ -41,11 +40,12 @@ main[id] {
 }
 
 .navbar .nav-link:hover,
-.navbar .nav-link:focus-visible {
+.navbar .nav-link:focus-visible,
+.navbar .nav-link.active {
     color: var(--verde-principal);
 }
 
-/* Botones con los colores propios del proyecto. */
+/* Botones principales y secundarios. */
 .btn-success {
     --bs-btn-bg: var(--verde-principal);
     --bs-btn-border-color: var(--verde-principal);
@@ -53,7 +53,18 @@ main[id] {
     --bs-btn-hover-border-color: var(--verde-oscuro);
     --bs-btn-active-bg: var(--verde-oscuro);
     --bs-btn-active-border-color: var(--verde-oscuro);
+}
 
+.btn-outline-success {
+    --bs-btn-color: var(--verde-principal);
+    --bs-btn-border-color: var(--verde-principal);
+    --bs-btn-hover-bg: var(--verde-principal);
+    --bs-btn-hover-border-color: var(--verde-principal);
+    --bs-btn-active-bg: var(--verde-oscuro);
+    --bs-btn-active-border-color: var(--verde-oscuro);
+}
+
+.btn {
     border-radius: 0.65rem;
     font-weight: 600;
 }
@@ -63,7 +74,7 @@ main[id] {
     font-size: 1rem;
 }
 
-/* Presentación principal de la página de inicio. */
+/* Presentación de inicio. */
 .inicio-presentacion {
     background-color: var(--verde-suave);
     padding: 5rem 0;
@@ -83,7 +94,7 @@ main[id] {
     color: var(--texto-secundario);
 }
 
-/* Tarjetas informativas de las funciones del proyecto. */
+/* Tarjetas informativas de la página de inicio. */
 .tarjeta-servicio {
     height: 100%;
     padding: 2rem;
@@ -105,7 +116,6 @@ main[id] {
     color: var(--texto-secundario);
 }
 
-/* Jerarquía de los títulos de las secciones. */
 #servicios h2,
 #como-funciona h2,
 #guia-reciclaje h2 {
@@ -113,29 +123,279 @@ main[id] {
     letter-spacing: -0.025em;
 }
 
-/* Hacemos visible el enlace de acceso rápido sobre el encabezado. */
+/* Encabezado del directorio. */
+.catalogo-presentacion {
+    padding: 3.5rem 0;
+    background-color: var(--verde-suave);
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.catalogo-etiqueta {
+    margin-bottom: 0.65rem;
+    color: var(--verde-principal);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.catalogo-presentacion h1 {
+    max-width: 850px;
+    margin-bottom: 1rem;
+    color: var(--verde-oscuro);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.catalogo-descripcion {
+    max-width: 760px;
+    color: var(--texto-secundario);
+    font-size: 1.05rem;
+}
+
+.catalogo-contador {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    background-color: #ffffff;
+    border: 1px solid var(--borde-suave);
+    border-radius: 2rem;
+    color: var(--verde-principal);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Panel de búsqueda y resultados. */
+.catalogo-filtros {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid var(--borde-suave);
+    border-radius: 1rem;
+}
+
+.catalogo-filtros .form-control,
+.catalogo-filtros .form-select {
+    min-height: 44px;
+    border-color: #bdcfc3;
+    border-radius: 0.65rem;
+}
+
+.catalogo-filtros .form-control:focus,
+.catalogo-filtros .form-select:focus {
+    border-color: var(--verde-principal);
+    box-shadow: 0 0 0 0.2rem rgba(20, 108, 67, 0.15);
+}
+
+.catalogo-resultados {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2rem 0 1.25rem;
+}
+
+.catalogo-vacio {
+    padding: 3rem 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid var(--borde-suave);
+    border-radius: 1rem;
+    text-align: center;
+}
+
+/* Tarjetas del directorio con imagen a todo el ancho. */
+.punto-tarjeta {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid var(--borde-suave);
+    border-radius: 1rem;
+    box-shadow: 0 6px 20px rgba(15, 81, 50, 0.05);
+}
+
+.punto-imagen {
+    position: relative;
+    background-color: var(--verde-suave);
+}
+
+.punto-imagen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.punto-imagen figcaption {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 0.4rem;
+    color: var(--texto-principal);
+    font-size: 0.7rem;
+}
+
+/* El cuerpo flexible permite alinear los botones al final. */
+.punto-contenido {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.5rem;
+}
+
+.punto-tipo {
+    align-self: flex-start;
+    margin-bottom: 0.85rem;
+    padding: 0.25rem 0.7rem;
+    background-color: var(--verde-suave);
+    border-radius: 2rem;
+    color: var(--verde-oscuro);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.punto-tipo-campana {
+    background-color: #fff3d9;
+    color: #765318;
+}
+
+.punto-titulo {
+    margin-bottom: 1.25rem;
+    color: var(--verde-oscuro);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.punto-datos {
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+}
+
+.punto-datos dt {
+    margin-bottom: 0.15rem;
+    font-weight: 600;
+}
+
+.punto-datos dd {
+    margin-bottom: 1rem;
+    color: var(--texto-secundario);
+}
+
+.punto-datos dd:last-child {
+    margin-bottom: 0;
+}
+
+/* Etiquetas compactas de materiales. */
+.lista-materiales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0;
+    margin-bottom: 1rem;
+    list-style: none;
+}
+
+.lista-materiales li {
+    padding: 0.25rem 0.6rem;
+    background-color: #f3f6f4;
+    border: 1px solid var(--borde-suave);
+    border-radius: 0.5rem;
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.punto-condiciones {
+    margin-bottom: 1.5rem;
+    color: var(--texto-secundario);
+}
+
+.punto-condiciones summary {
+    color: var(--verde-principal);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Contactos y referencias de cada tarjeta. */
+.punto-pie {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--borde-suave);
+}
+
+.punto-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.punto-acciones .btn {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.punto-enlace {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--verde-principal);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.punto-fuente {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 1rem;
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+}
+
+.punto-fuente a {
+    color: var(--verde-principal);
+}
+
+.punto-aviso {
+    margin: 0.75rem 0 0;
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+}
+
+/* Accesibilidad del enlace para saltar al contenido. */
 .visually-hidden-focusable:focus {
     z-index: 1100;
 }
 
-/* Respetamos la preferencia de quienes evitan animaciones. */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
 }
 
-/* Ajustes para celulares. */
+/* Ajustamos espacios y tipografía en celulares. */
 @media (max-width: 575.98px) {
-    .inicio-presentacion {
-        padding: 3rem 0;
+    .inicio-presentacion,
+    .catalogo-presentacion {
+        padding: 2.5rem 0;
     }
 
     .navbar-brand {
         font-size: 1rem;
     }
 
-    .tarjeta-servicio {
-        padding: 1.5rem;
+    .tarjeta-servicio,
+    .catalogo-filtros,
+    .punto-contenido {
+        padding: 1.25rem;
+    }
+
+    .catalogo-resultados {
+        align-items: flex-start;
     }
 }

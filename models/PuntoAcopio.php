@@ -1,6 +1,6 @@
 <?php
 
-// Centraliza las consultas de centros y materiales del catálogo.
+// Centraliza las consultas del catálogo de puntos de acopio.
 class PuntoAcopio
 {
     private PDO $conexion;
@@ -10,24 +10,31 @@ class PuntoAcopio
         $this->conexion = $conexion;
     }
 
-    // Obtenemos las categorías disponibles para el selector de materiales.
+    // Obtenemos las categorías para el filtro.
     public function obtenerMateriales(): array
     {
-        $consulta = $this->conexion->prepare(
-            'SELECT id, nombre
-             FROM materiales
-             ORDER BY nombre ASC'
+        $consulta = $this->conexion->query(
+            'SELECT id, nombre FROM materiales ORDER BY nombre ASC'
         );
-
-        $consulta->execute();
 
         return $consulta->fetchAll();
     }
 
-    // Sin filtro mostramos todos los centros activos.
-    // Con un material, mostramos únicamente los centros que lo reciben.
-    public function obtenerActivos(?int $materialId = null): array
+    // Contamos los puntos publicados, independientemente de los filtros.
+    public function contarActivos(): int
     {
+        $consulta = $this->conexion->query(
+            'SELECT COUNT(*) FROM puntos_acopio WHERE activo = 1'
+        );
+
+        return (int) $consulta->fetchColumn();
+    }
+
+    // Filtramos por categoría y por nombre o ubicación.
+    public function obtenerActivos(
+        ?int $materialId = null,
+        string $busqueda = ''
+    ): array {
         $sql = '
             SELECT
                 p.id,
@@ -36,13 +43,17 @@ class PuntoAcopio
                 p.distrito,
                 p.horario,
                 p.telefono,
+                p.imagen,
+                p.tipo,
+                p.whatsapp,
+                p.canal_url,
+                p.canal_etiqueta,
                 p.fuente_url,
                 p.fecha_verificacion
             FROM puntos_acopio AS p
             WHERE p.activo = 1
         ';
 
-        // EXISTS evita duplicar centros al consultar sus relaciones.
         if ($materialId !== null) {
             $sql .= '
                 AND EXISTS (
@@ -54,41 +65,60 @@ class PuntoAcopio
             ';
         }
 
+        // LOCATE busca texto literal, sin tratar % o _ como comodines.
+        if ($busqueda !== '') {
+            $sql .= '
+                AND (
+                    LOCATE(:nombre_busqueda, p.nombre) > 0
+                    OR LOCATE(:direccion_busqueda, p.direccion) > 0
+                    OR LOCATE(:distrito_busqueda, COALESCE(p.distrito, "")) > 0
+                )
+            ';
+        }
+
         $sql .= ' ORDER BY p.nombre ASC';
 
         $consulta = $this->conexion->prepare($sql);
 
-        // Enviamos el identificador como parámetro, sin insertarlo en el SQL.
         if ($materialId !== null) {
-            $consulta->bindValue(
-                ':material_id',
-                $materialId,
-                PDO::PARAM_INT
-            );
+            $consulta->bindValue(':material_id', $materialId, PDO::PARAM_INT);
+        }
+
+        if ($busqueda !== '') {
+            $consulta->bindValue(':nombre_busqueda', $busqueda);
+            $consulta->bindValue(':direccion_busqueda', $busqueda);
+            $consulta->bindValue(':distrito_busqueda', $busqueda);
         }
 
         $consulta->execute();
         $puntos = $consulta->fetchAll();
 
-        // Si no hay resultados, evitamos una consulta adicional.
         if (empty($puntos)) {
             return [];
         }
 
-        // Consultamos todos los materiales de los centros publicados.
+        // Recuperamos los materiales de los centros que aparecen en el resultado.
+        $ids = array_map(
+            static fn(array $punto): int => (int) $punto['id'],
+            $puntos
+        );
+
+        $marcadores = implode(',', array_fill(0, count($ids), '?'));
+
         $consultaMateriales = $this->conexion->prepare(
-            'SELECT
+            "SELECT
                 pm.punto_acopio_id,
                 m.nombre,
                 pm.condiciones
              FROM punto_material AS pm
-             INNER JOIN materiales AS m
-                ON m.id = pm.material_id
-             INNER JOIN puntos_acopio AS p
-                ON p.id = pm.punto_acopio_id
-             WHERE p.activo = 1
-             ORDER BY m.nombre ASC'
+             INNER JOIN materiales AS m ON m.id = pm.material_id
+             WHERE pm.punto_acopio_id IN ($marcadores)
+             ORDER BY m.nombre ASC"
         );
+
+        foreach ($ids as $indice => $id) {
+            $consultaMateriales->bindValue($indice + 1, $id, PDO::PARAM_INT);
+        }
 
         $consultaMateriales->execute();
         $materialesPorPunto = [];
@@ -100,8 +130,7 @@ class PuntoAcopio
             ];
         }
 
-        // Conservamos la lista completa de materiales de cada centro,
-        // aunque el visitante haya filtrado por una sola categoría.
+        // Conservamos todas las categorías de cada punto.
         foreach ($puntos as &$punto) {
             $punto['materiales'] = $materialesPorPunto[$punto['id']] ?? [];
         }
