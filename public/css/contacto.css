@@ -1,0 +1,147 @@
+/* Presentación consistente con el directorio de puntos de acopio. */
+.contacto-presentacion {
+    padding: 3.5rem 0;
+    background-color: var(--verde-suave);
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.contacto-etiqueta {
+    margin-bottom: 0.65rem;
+    color: var(--verde-principal);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.contacto-presentacion h1 {
+    margin-bottom: 1rem;
+    color: var(--verde-oscuro);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.contacto-descripcion {
+    max-width: 720px;
+    color: var(--texto-secundario);
+    font-size: 1.05rem;
+}
+
+/* Información que ayuda a entender el propósito del formulario. */
+.contacto-informacion {
+    color: var(--texto-secundario);
+}
+
+.contacto-informacion h2,
+.contacto-panel h2 {
+    margin-bottom: 1rem;
+    color: var(--verde-oscuro);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.contacto-lista {
+    padding-left: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+.contacto-lista li {
+    margin-bottom: 0.75rem;
+}
+
+.contacto-nota {
+    padding: 1.25rem;
+    background-color: var(--verde-suave);
+    border: 1px solid var(--borde-suave);
+    border-radius: 0.85rem;
+}
+
+.contacto-nota h3 {
+    color: var(--verde-oscuro);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Panel principal y campos accesibles. */
+.contacto-panel {
+    padding: 2rem;
+    background-color: #ffffff;
+    border: 1px solid var(--borde-suave);
+    border-radius: 1rem;
+    box-shadow: 0 6px 20px rgba(15, 81, 50, 0.05);
+}
+
+.contacto-panel .form-label {
+    font-weight: 600;
+}
+
+.contacto-panel .form-control,
+.contacto-panel .form-select {
+    min-height: 44px;
+    border-color: #bdcfc3;
+    border-radius: 0.65rem;
+}
+
+.contacto-panel textarea.form-control {
+    resize: vertical;
+}
+
+.contacto-panel .form-control:focus,
+.contacto-panel .form-select:focus {
+    border-color: var(--verde-principal);
+    box-shadow: 0 0 0 0.2rem rgba(20, 108, 67, 0.15);
+}
+
+.contacto-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.contacto-acciones .btn {
+    min-height: 44px;
+    padding: 0.65rem 1.1rem;
+}
+
+.contacto-estado:not(:empty) {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    background-color: var(--verde-suave);
+    border-radius: 0.65rem;
+    color: var(--verde-oscuro);
+    font-size: 0.9rem;
+}
+
+.contacto-alternativa {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--borde-suave);
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+}
+
+.contacto-alternativa a {
+    color: var(--verde-principal);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+    .contacto-presentacion {
+        padding: 2.5rem 0;
+    }
+
+    .contacto-panel {
+        padding: 1.25rem;
+    }
+
+    .contacto-acciones {
+        flex-direction: column;
+    }
+
+    .contacto-acciones .btn {
+        width: 100%;
+    }
+}
