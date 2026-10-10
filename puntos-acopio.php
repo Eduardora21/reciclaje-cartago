@@ -329,10 +329,19 @@ require_once __DIR__ . '/views/layouts/header.php';
 
                                 <!-- Este bloque se alinea abajo en tarjetas de igual altura. -->
                                 <div class="punto-pie">
+                                    <div class="mb-3">
+                                        <a
+                                            href="/punto-acopio.php?id=<?= (int) $punto['id'] ?>"
+                                            class="btn btn-success w-100"
+                                            aria-label="<?= escapar('Ver detalles de ' . $punto['nombre']) ?>"
+                                        >
+                                            Ver detalles
+                                        </a>
+                                    </div>
                                     <div class="punto-acciones">
                                         <a
                                             href="<?= escapar($mapsUrl) ?>"
-                                            class="btn btn-success"
+                                            class="btn btn-outline-success"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >

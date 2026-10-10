@@ -399,3 +399,29 @@ main[id] {
         align-items: flex-start;
     }
 }
+
+
+/* Ruta de navegación discreta sobre el título de la ficha. */
+.catalogo-presentacion .breadcrumb {
+    --bs-breadcrumb-divider: '›';
+    font-size: 0.85rem;
+}
+
+.catalogo-presentacion .breadcrumb-item a {
+    color: var(--texto-secundario) !important;
+    text-decoration: none;
+}
+
+.catalogo-presentacion .breadcrumb-item a:hover {
+    color: var(--verde-principal) !important;
+    text-decoration: underline;
+}
+
+.catalogo-presentacion .breadcrumb-item.active {
+    color: var(--verde-oscuro);
+    font-weight: 600;
+}
+
+.catalogo-presentacion .breadcrumb-item + .breadcrumb-item::before {
+    color: var(--texto-secundario);
+}

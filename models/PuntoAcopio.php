@@ -139,4 +139,37 @@ class PuntoAcopio
 
         return $puntos;
     }
+
+    // Buscamos únicamente puntos publicados; los inactivos no tienen ficha pública.
+    public function obtenerActivoPorId(int $id): ?array
+    {
+        $consulta = $this->conexion->prepare(
+            'SELECT id, nombre, direccion, distrito, horario, telefono,
+                    imagen, tipo, whatsapp, canal_url, canal_etiqueta,
+                    fuente_url, fecha_verificacion
+             FROM puntos_acopio
+             WHERE id = :id AND activo = 1'
+        );
+        $consulta->bindValue(':id', $id, PDO::PARAM_INT);
+        $consulta->execute();
+        $punto = $consulta->fetch();
+
+        if ($punto === false) {
+            return null;
+        }
+
+        // La ficha muestra todas las condiciones, sin depender del filtro del catálogo.
+        $consultaMateriales = $this->conexion->prepare(
+            'SELECT m.nombre, pm.condiciones
+             FROM punto_material AS pm
+             INNER JOIN materiales AS m ON m.id = pm.material_id
+             WHERE pm.punto_acopio_id = :id
+             ORDER BY m.nombre ASC'
+        );
+        $consultaMateriales->bindValue(':id', $id, PDO::PARAM_INT);
+        $consultaMateriales->execute();
+        $punto['materiales'] = $consultaMateriales->fetchAll();
+
+        return $punto;
+    }
 }
