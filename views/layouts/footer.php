@@ -49,5 +49,11 @@
 <!-- Bootstrap 5 Bundle JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/public/js/main.js?v=<?= $versionCss ?>"></script>
+
+<?php
+// Incluimos el widget del asistente ambiental flotante
+include_once __DIR__ . '/../../includes/asistente-ia.php';
+?>
+
 </body>
 </html>
