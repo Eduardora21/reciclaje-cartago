@@ -69,6 +69,36 @@ require __DIR__ . '/../views/layouts/header.php';
 </div>
 
 <section class="container pb-5">
+
+    <!-- Notificaciones de éxito o estado del CRUD -->
+    <?php if (isset($_GET['creado'])): ?>
+        <div class="alert alert-success alert-dismissible fade show shadow-sm rounded-3 mb-4" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> ¡Centro o campaña registrado con éxito en el sistema!
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['editado'])): ?>
+        <div class="alert alert-success alert-dismissible fade show shadow-sm rounded-3 mb-4" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> ¡Los cambios se guardaron y actualizaron correctamente!
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['eliminado'])): ?>
+        <div class="alert alert-warning alert-dismissible fade show shadow-sm rounded-3 mb-4" role="alert">
+            <i class="bi bi-trash-fill me-2"></i> El registro ha sido eliminado del sistema de forma permanente.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['estado'])): ?>
+        <div class="alert alert-info alert-dismissible fade show shadow-sm rounded-3 mb-4" role="alert">
+            <i class="bi bi-arrow-repeat me-2"></i> El estado de visibilidad del centro fue actualizado correctamente.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
+
     <?php if ($errorCarga): ?>
         <div class="alert alert-danger d-flex align-items-center rounded-3 shadow-sm" role="alert">
             <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
@@ -149,11 +179,14 @@ require __DIR__ . '/../views/layouts/header.php';
                     <span class="badge text-bg-light border text-secondary"><?= $totalPuntos ?> registros</span>
                 </div>
                 
-                <div class="col-12 col-md-4">
-                    <div class="input-group input-group-sm">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="input-group input-group-sm" style="width: 240px;">
                         <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                        <input type="text" id="filtroPuntos" class="form-control bg-light border-start-0" placeholder="Buscar por nombre o dirección...">
+                        <input type="text" id="filtroPuntos" class="form-control bg-light border-start-0" placeholder="Buscar...">
                     </div>
+                    <a href="/admin/crear.php" class="btn btn-success btn-sm fw-semibold rounded-pill px-3">
+                        <i class="bi bi-plus-lg me-1"></i> Nuevo Centro
+                    </a>
                 </div>
             </div>
 
@@ -215,25 +248,34 @@ require __DIR__ . '/../views/layouts/header.php';
                                     </td>
 
                                     <td class="text-center">
-                                        <?php if ($punto['activo']): ?>
-                                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-2 py-1">
-                                                <i class="bi bi-check2-circle me-1"></i> Publicado
-                                            </span>
-                                        <?php else: ?>
-                                            <span class="badge bg-secondary bg-opacity-10 text-secondary border rounded-pill px-2 py-1">
-                                                <i class="bi bi-dash-circle me-1"></i> Inactivo
-                                            </span>
-                                        <?php endif; ?>
-                                    </td>
+    <form action="/admin/estado.php" method="post" class="d-inline">
+        <input type="hidden" name="id" value="<?= (int) $punto['id'] ?>">
+        <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
+        <?php if ($punto['activo']): ?>
+            <button type="submit" class="btn btn-sm btn-success rounded-pill px-3 py-1 fw-semibold text-white shadow-sm" title="Hacer clic para pasar a Inactivo">
+                <i class="bi bi-check2-circle me-1"></i> Publicado
+            </button>
+        <?php else: ?>
+            <button type="submit" class="btn btn-sm btn-light text-secondary border rounded-pill px-3 py-1 fw-semibold shadow-sm" title="Hacer clic para Publicar">
+                <i class="bi bi-dash-circle me-1"></i> Inactivo
+            </button>
+        <?php endif; ?>
+    </form>
+</td>
 
                                     <td class="text-end pe-4">
-                                        <?php if ($punto['activo']): ?>
-                                            <a href="/punto-acopio.php?id=<?= (int) $punto['id'] ?>" class="btn btn-sm btn-outline-success rounded-pill px-3" target="_blank">
-                                                <i class="bi bi-arrow-up-right me-1"></i> Ver Ficha
+                                        <div class="d-flex align-items-center justify-content-end gap-2">
+                                            <a href="/admin/editar.php?id=<?= (int) $punto['id'] ?>" class="btn btn-sm btn-outline-primary rounded-pill px-2.5" title="Editar registro">
+                                                <i class="bi bi-pencil-square"></i>
                                             </a>
-                                        <?php else: ?>
-                                            <span class="badge text-bg-light border text-muted">Borrador</span>
-                                        <?php endif; ?>
+                                            <form action="/admin/eliminar.php" method="post" class="d-inline" onsubmit="return confirm('¿Estás seguro de eliminar este centro de acopio?');">
+                                                <input type="hidden" name="id" value="<?= (int) $punto['id'] ?>">
+                                                <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2.5" title="Eliminar registro">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

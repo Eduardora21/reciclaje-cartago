@@ -172,4 +172,72 @@ class PuntoAcopio
 
         return $punto;
     }
+
+    // Crear un nuevo punto de acopio
+    public function crear(array $datos): bool
+    {
+        $sql = 'INSERT INTO puntos_acopio (nombre, direccion, distrito, horario, telefono, tipo, activo, whatsapp, canal_url, canal_etiqueta, fuente_url, fecha_verificacion) 
+                VALUES (:nombre, :direccion, :distrito, :horario, :telefono, :tipo, :activo, :whatsapp, :canal_url, :canal_etiqueta, :fuente_url, CURDATE())';
+        
+        $stmt = $this->conexion->prepare($sql);
+        return $stmt->execute([
+            'nombre' => $datos['nombre'],
+            'direccion' => $datos['direccion'],
+            'distrito' => $datos['distrito'] ?? null,
+            'horario' => $datos['horario'] ?? null,
+            'telefono' => $datos['telefono'] ?? null,
+            'tipo' => $datos['tipo'] ?? 'centro_acopio',
+            'activo' => isset($datos['activo']) ? 1 : 0,
+            'whatsapp' => $datos['whatsapp'] ?? null,
+            'canal_url' => $datos['canal_url'] ?? null,
+            'canal_etiqueta' => $datos['canal_etiqueta'] ?? null,
+            'fuente_url' => $datos['fuente_url'] ?? null,
+        ]);
+    }
+
+    // Actualizar un punto de acopio existente
+    public function actualizar(int $id, array $datos): bool
+    {
+        $sql = 'UPDATE puntos_acopio SET 
+                    nombre = :nombre, 
+                    direccion = :direccion, 
+                    distrito = :distrito, 
+                    horario = :horario, 
+                    telefono = :telefono, 
+                    tipo = :tipo, 
+                    activo = :activo, 
+                    whatsapp = :whatsapp, 
+                    canal_url = :canal_url, 
+                    canal_etiqueta = :canal_etiqueta, 
+                    fuente_url = :fuente_url 
+                WHERE id = :id';
+        
+        $stmt = $this->conexion->prepare($sql);
+        return $stmt->execute([
+            'id' => $id,
+            'nombre' => $datos['nombre'],
+            'direccion' => $datos['direccion'],
+            'distrito' => $datos['distrito'] ?? null,
+            'horario' => $datos['horario'] ?? null,
+            'telefono' => $datos['telefono'] ?? null,
+            'tipo' => $datos['tipo'] ?? 'centro_acopio',
+            'activo' => isset($datos['activo']) ? 1 : 0,
+            'whatsapp' => $datos['whatsapp'] ?? null,
+            'canal_url' => $datos['canal_url'] ?? null,
+            'canal_etiqueta' => $datos['canal_etiqueta'] ?? null,
+            'fuente_url' => $datos['fuente_url'] ?? null,
+        ]);
+    }
+
+    // Eliminar un punto de acopio
+    public function eliminar(int $id): bool
+    {
+        // Primero eliminamos las relaciones en la tabla puente punto_material
+        $stmtRelaciones = $this->conexion->prepare('DELETE FROM punto_material WHERE punto_acopio_id = :id');
+        $stmtRelaciones->execute(['id' => $id]);
+
+        // Luego eliminamos el punto de acopio
+        $stmt = $this->conexion->prepare('DELETE FROM puntos_acopio WHERE id = :id');
+        return $stmt->execute(['id' => $id]);
+    }
 }
