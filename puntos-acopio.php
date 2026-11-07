@@ -1,30 +1,16 @@
 <?php
-
-$tituloPagina = 'Puntos de acopio | Reciclaje Cartago';
+$tituloPagina = 'Directorio de Acopio | Reciclaje Cartago';
 $puntos = [];
 $materiales = [];
 $totalPuntos = 0;
-$materialSeleccionado = null;
+$tipoSeleccionado = '';
 $busqueda = '';
 $errorCarga = false;
 $errorFiltro = '';
 
-// Escapamos el texto antes de insertarlo en HTML.
 function escapar(?string $valor): string
 {
-    return htmlspecialchars($valor ?? '', ENT_QUOTES, 'UTF-8');
-}
-
-// Solo permitimos direcciones web con protocolo HTTP o HTTPS.
-function esUrlWeb(?string $url): bool
-{
-    if (!$url || !filter_var($url, FILTER_VALIDATE_URL)) {
-        return false;
-    }
-
-    $esquema = strtolower(parse_url($url, PHP_URL_SCHEME) ?? '');
-
-    return in_array($esquema, ['http', 'https'], true);
+    return htmlspecialchars($valor ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
 try {
@@ -35,55 +21,34 @@ try {
     $materiales = $modelo->obtenerMateriales();
     $totalPuntos = $modelo->contarActivos();
 
-    // Validamos la categoría solicitada.
-    $valorMaterial = $_GET['material'] ?? '';
-
-    if ($valorMaterial !== '') {
-        $idValidado = is_string($valorMaterial)
-            ? filter_var(
-                $valorMaterial,
-                FILTER_VALIDATE_INT,
-                ['options' => ['min_range' => 1]]
-            )
-            : false;
-
-        foreach ($materiales as $material) {
-            if ($idValidado !== false && (int) $material['id'] === $idValidado) {
-                $materialSeleccionado = $idValidado;
-                break;
-            }
-        }
-
-        if ($materialSeleccionado === null) {
-            $errorFiltro = 'Selecciona un material válido de la lista.';
-        }
+    // Validamos el tipo seleccionado (centro_acopio o campana_mensual)
+    $valorTipo = $_GET['tipo'] ?? '';
+    if (in_array($valorTipo, ['centro_acopio', 'campana_mensual'], true)) {
+        $tipoSeleccionado = $valorTipo;
     }
 
-    // Validamos que la búsqueda sea texto y tenga una longitud razonable.
-    $valorBusqueda = $_GET['buscar'] ?? '';
-
-    if (!is_string($valorBusqueda)) {
-        $errorFiltro = 'La búsqueda debe contener texto.';
+    // Validamos el texto de búsqueda (nombre, dirección o distrito)
+    $valorBusqueda = trim($_GET['buscar'] ?? '');
+    if (strlen($valorBusqueda) > 120) {
+        $errorFiltro = 'La búsqueda no puede superar los 120 caracteres.';
     } else {
-        $busqueda = trim($valorBusqueda);
-
-        // Admitimos hasta 120 caracteres UTF-8.
-        if (
-            preg_match('//u', $busqueda) !== 1
-            || preg_match('/^.{0,120}$/us', $busqueda) !== 1
-        ) {
-            $errorFiltro = 'La búsqueda debe tener como máximo 120 caracteres.';
-            $busqueda = '';
-        }
+        $busqueda = $valorBusqueda;
     }
 
-    if ($errorFiltro !== '') {
-        http_response_code(400);
-    } else {
-        $puntos = $modelo->obtenerActivos(
-            $materialSeleccionado,
-            $busqueda
-        );
+    if ($errorFiltro === '') {
+        // Obtenemos todos los puntos activos usando el modelo
+        $puntosCrudos = $modelo->obtenerActivos(null, $busqueda);
+
+        // Filtramos en memoria por tipo si se seleccionó uno específico
+        if ($tipoSeleccionado !== '') {
+            $puntos = array_filter($puntosCrudos, static function($p) use ($tipoSeleccionado) {
+                return ($p['tipo'] ?? '') === $tipoSeleccionado;
+            });
+            // Reindexar el array
+            $puntos = array_values($puntos);
+        } else {
+            $puntos = $puntosCrudos;
+        }
     }
 } catch (PDOException $error) {
     error_log($error->getMessage());
@@ -94,343 +59,189 @@ try {
 require_once __DIR__ . '/views/layouts/header.php';
 ?>
 
-<!-- Presentación del directorio, sin repetir un enlace de regreso. -->
-<section class="catalogo-presentacion">
+<!-- Encabezado Institucional -->
+<div class="bg-white border-bottom py-4 mb-4">
     <div class="container">
-        <p class="catalogo-etiqueta">Directorio de reciclaje</p>
-        <h1>Encuentra dónde entregar tus materiales</h1>
-
-        <p class="catalogo-descripcion">
-            Explora puntos de acopio y campañas en el cantón de Cartago.
-            Consulta sus materiales y confirma la atención antes de tu visita.
-        </p>
-
-        <?php if (!$errorCarga): ?>
-            <span class="catalogo-contador">
-                <?= $totalPuntos ?>
-                <?= $totalPuntos === 1 ? 'punto publicado' : 'puntos publicados' ?>
-            </span>
-        <?php endif; ?>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb small mb-2">
+                <li class="breadcrumb-item"><a href="/" class="text-decoration-none text-muted">Inicio</a></li>
+                <li class="breadcrumb-item active text-success fw-semibold" aria-current="page">Puntos de Acopio</li>
+            </ol>
+        </nav>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+                <h1 class="h3 fw-bold text-dark mb-1">Directorio de Centros y Campañas</h1>
+                <p class="text-muted small mb-0">Filtra por tipo de establecimiento o zona para ubicar tu punto en Cartago.</p>
+            </div>
+            <?php if (!$errorCarga): ?>
+                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-2 fs-6">
+                    <i class="bi bi-geo-alt-fill me-1"></i> <?= $totalPuntos ?> puntos registrados
+                </span>
+            <?php endif; ?>
+        </div>
     </div>
-</section>
+</div>
 
-<section class="container py-5" aria-label="Búsqueda y resultados">
+<section class="container pb-5">
     <?php if ($errorCarga): ?>
-        <div class="alert alert-danger" role="alert">
-            No pudimos cargar el catálogo. Intenta nuevamente más tarde.
+        <div class="alert alert-danger d-flex align-items-center rounded-3 shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
+            <div>No pudimos sincronizar el catálogo con la base de datos municipal.</div>
         </div>
     <?php else: ?>
 
-        <!-- Ambos filtros se combinan y quedan guardados en la URL. -->
-        <form action="/puntos-acopio.php" method="get" class="catalogo-filtros">
-            <div class="row g-3 align-items-end">
-                <div class="col-lg-5">
-                    <label for="buscar" class="form-label fw-semibold">
-                        Nombre o ubicación
-                    </label>
-                    <input
-                        type="search"
-                        id="buscar"
-                        name="buscar"
-                        class="form-control"
-                        placeholder="Por ejemplo: Lourdes o El Molino"
-                        maxlength="120"
-                        value="<?= escapar($busqueda) ?>"
-                    >
-                </div>
-
-                <div class="col-lg-4">
-                    <label for="material" class="form-label fw-semibold">
-                        Material que deseas reciclar
-                    </label>
-                    <select id="material" name="material" class="form-select">
-                        <option value="">Todos los materiales</option>
-                        <?php foreach ($materiales as $material): ?>
-                            <option
-                                value="<?= (int) $material['id'] ?>"
-                                <?= $materialSeleccionado === (int) $material['id']
-                                    ? 'selected' : '' ?>
+        <!-- Barra de Búsqueda y Filtro por Tipo de Establecimiento -->
+        <div class="card border-0 shadow-sm rounded-3 p-3 bg-white mb-4">
+            <form action="/puntos-acopio.php" method="get">
+                <div class="row g-3 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-search"></i></span>
+                            <input
+                                type="search"
+                                id="buscar"
+                                name="buscar"
+                                class="form-control bg-light border-start-0"
+                                placeholder="Buscar por nombre, distrito o dirección..."
+                                maxlength="120"
+                                value="<?= escapar($busqueda) ?>"
                             >
-                                <?= escapar($material['nombre']) ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
+                        </div>
+                    </div>
 
-                <div class="col-lg-3">
-                    <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-success">
-                            Buscar
-                        </button>
-                        <a href="/puntos-acopio.php" class="btn btn-outline-success">
-                            Limpiar
-                        </a>
+                    <div class="col-lg-4">
+                        <select id="tipo" name="tipo" class="form-select">
+                            <option value="">Todos los establecimientos</option>
+                            <option value="centro_acopio" <?= $tipoSeleccionado === 'centro_acopio' ? 'selected' : '' ?>>Centros Fijos Permanentes</option>
+                            <option value="campana_mensual" <?= $tipoSeleccionado === 'campana_mensual' ? 'selected' : '' ?>>Campañas Mensuales / Móviles</option>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-2">
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success w-100 fw-semibold">
+                                Filtrar
+                            </button>
+                            <a href="/puntos-acopio.php" class="btn btn-outline-secondary px-3" title="Limpiar filtros">
+                                <i class="bi bi-arrow-counterclockwise"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </form>
+            </form>
+        </div>
 
         <?php if ($errorFiltro !== ''): ?>
-            <div class="alert alert-warning mt-4" role="alert">
+            <div class="alert alert-warning rounded-3 shadow-sm" role="alert">
                 <?= escapar($errorFiltro) ?>
             </div>
 
-        <?php elseif (empty($puntos)): ?>
-            <div class="catalogo-vacio mt-4">
-                <h2 class="h4 text-success">
-                    <?= $totalPuntos === 0
-                        ? 'Estamos preparando el directorio'
-                        : 'No encontramos coincidencias' ?>
-                </h2>
-                <p class="text-secondary">
-                    <?= $totalPuntos === 0
-                        ? 'Estamos revisando los puntos antes de publicarlos.'
-                        : 'Prueba otro nombre, ubicación o material.' ?>
-                </p>
-                <?php if ($totalPuntos > 0): ?>
-                    <a href="/puntos-acopio.php" class="btn btn-outline-success">
-                        Ver todos los puntos
-                    </a>
-                <?php endif; ?>
+        <?elseif (empty($puntos)): ?>
+            <div class="card border-0 shadow-sm rounded-3 bg-white text-center p-5">
+                <i class="bi bi-search fs-1 text-muted opacity-50 mb-3"></i>
+                <h2 class="h5 fw-bold text-dark mb-2">No encontramos resultados</h2>
+                <p class="text-muted small mb-3">Prueba seleccionando otra categoría o limpiando los filtros.</p>
+                <a href="/puntos-acopio.php" class="btn btn-success btn-sm px-4 rounded-pill">Ver todos</a>
             </div>
 
         <?php else: ?>
-            <div class="catalogo-resultados">
-                <h2 class="h5 mb-0">Puntos disponibles</h2>
-                <span class="text-secondary small">
-                    <?= count($puntos) ?>
-                    <?= count($puntos) === 1 ? 'resultado' : 'resultados' ?>
-                </span>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-muted small fw-semibold text-uppercase">Resultados del Directorio</span>
+                <span class="badge text-bg-light border text-secondary"><?= count($puntos) ?> mostrados</span>
             </div>
 
-            <div class="row g-4">
+            <!-- Grilla de Tarjetas -->
+            <div class="row g-4 mb-5">
                 <?php foreach ($puntos as $punto): ?>
                     <?php
-                    // Permitimos únicamente nombres simples de imágenes locales.
-                    $nombreImagen = $punto['imagen'] ?? '';
-
-                    if (
-                        !preg_match(
-                            '/\A[a-zA-Z0-9_-]+\.(png|jpe?g|webp)\z/i',
-                            $nombreImagen
-                        )
-                        || !is_file(__DIR__ . '/public/img/' . $nombreImagen)
-                    ) {
-                        $nombreImagen = 'punto-acopio-ilustracion.png';
-                    }
-
-                    $imagenUrl = '/public/img/' . $nombreImagen;
-                    $esCampana = $punto['tipo'] === 'campana_mensual';
-
-                    // Solo generamos llamadas para números locales de ocho dígitos.
-                    $telefono = preg_replace('/\D/', '', $punto['telefono'] ?? '');
-                    $telefonoValido = strlen($telefono) === 8;
-
-                    // WhatsApp se muestra únicamente cuando el campo esté confirmado.
-                    $whatsapp = preg_replace('/\D/', '', $punto['whatsapp'] ?? '');
-
-                    if (strlen($whatsapp) === 8) {
-                        $whatsapp = '506' . $whatsapp;
-                    }
-
-                    $whatsappValido = preg_match('/^506[0-9]{8}$/', $whatsapp) === 1;
-
-                    // Maps abre una búsqueda, no una ubicación exacta verificada.
-                    $mapsUrl = 'https://www.google.com/maps/search/?api=1&query='
-                        . rawurlencode($punto['direccion'] . ', Costa Rica');
-
-                    $fechaConsulta = !empty($punto['fecha_verificacion'])
-                        ? DateTimeImmutable::createFromFormat(
-                            '!Y-m-d',
-                            $punto['fecha_verificacion']
-                        )
-                        : null;
+                    $esCampana = ($punto['tipo'] ?? '') === 'campana_mensual';
                     ?>
 
-                    <div class="col-md-6 col-xl-4">
-                        <article class="punto-tarjeta">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm rounded-3 bg-white tarjeta-hover d-flex flex-column">
+                            <div class="p-3 border-bottom d-flex align-items-center justify-content-between gap-2 bg-light bg-opacity-50">
+                                <?php if ($esCampana): ?>
+                                    <span class="badge bg-warning bg-opacity-10 text-warning-emphasis border border-warning border-opacity-25 rounded-pill px-2.5 py-1 small">
+                                        <i class="bi bi-truck me-1"></i> Campaña Mensual
+                                    </span>
+                                <?php else: ?>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-2.5 py-1 small">
+                                        <i class="bi bi-buildings me-1"></i> Centro Fijo
+                                    </span>
+                                <?php endif; ?>
 
-                            <!-- Cada punto utiliza su ilustración asignada. -->
-                            <figure class="punto-imagen mb-0">
-                                <img
-                                    src="<?= escapar($imagenUrl) ?>"
-                                    alt="Ilustración genérica de un espacio de recepción de reciclaje."
-                                    width="1536"
-                                    height="1024"
-                                    loading="lazy"
-                                >
-                                <figcaption>Imagen ilustrativa · IA</figcaption>
-                            </figure>
+                                <?php if (!empty($punto['distrito'])): ?>
+                                    <span class="badge text-bg-light border text-muted small">
+                                        <?= escapar($punto['distrito']) ?>
+                                    </span>
+                                <?php endif; ?>
+                            </div>
 
-                            <div class="punto-contenido">
-                                <span class="punto-tipo <?= $esCampana ? 'punto-tipo-campana' : '' ?>">
-                                    <?= $esCampana ? 'Campaña mensual' : 'Centro de acopio' ?>
-                                </span>
-
-                                <h3 class="punto-titulo">
+                            <div class="p-4 flex-grow-1">
+                                <h3 class="h5 fw-bold text-dark mb-2">
                                     <?= escapar($punto['nombre']) ?>
                                 </h3>
 
-                                <!-- Agrupamos la información para facilitar su lectura. -->
-                                <dl class="punto-datos">
-                                    <dt>Ubicación</dt>
-                                    <dd><?= escapar($punto['direccion']) ?></dd>
+                                <p class="text-secondary small mb-3">
+                                    <i class="bi bi-geo-alt-fill text-danger me-1"></i>
+                                    <?= escapar($punto['direccion']) ?>
+                                </p>
 
-                                    <?php if (!empty($punto['distrito'])): ?>
-                                        <dt>Distrito</dt>
-                                        <dd><?= escapar($punto['distrito']) ?></dd>
-                                    <?php endif; ?>
-
-                                    <dt>Horario de recepción</dt>
-                                    <dd>
-                                        <?= escapar(
-                                            $punto['horario'] ?: 'Consulta con el punto.'
-                                        ) ?>
-                                    </dd>
-
+                                <div class="p-3 bg-light rounded-2 border small mb-3">
+                                    <div class="text-muted mb-1">
+                                        <i class="bi bi-clock me-1 text-success"></i>
+                                        <strong>Horario:</strong> <?= escapar($punto['horario'] ?: 'Consultar centro') ?>
+                                    </div>
                                     <?php if (!empty($punto['telefono'])): ?>
-                                        <dt>Teléfono</dt>
-                                        <dd><?= escapar($punto['telefono']) ?></dd>
-                                    <?php endif; ?>
-                                </dl>
-
-                                <div class="punto-materiales">
-                                    <h4 class="h6 fw-bold">Materiales registrados</h4>
-
-                                    <?php if (empty($punto['materiales'])): ?>
-                                        <p class="small text-secondary">
-                                            Consulta los materiales con el punto.
-                                        </p>
-                                    <?php else: ?>
-                                        <ul class="lista-materiales">
-                                            <?php foreach ($punto['materiales'] as $material): ?>
-                                                <li><?= escapar($material['nombre']) ?></li>
-                                            <?php endforeach; ?>
-                                        </ul>
-
-                                        <details class="punto-condiciones">
-                                            <summary>Condiciones de recepción</summary>
-                                            <ul class="small mt-3 ps-3">
-                                                <?php foreach ($punto['materiales'] as $material): ?>
-                                                    <li class="mb-2">
-                                                        <strong>
-                                                            <?= escapar($material['nombre']) ?>:
-                                                        </strong>
-                                                        <?= escapar(
-                                                            $material['condiciones']
-                                                            ?: 'Consulta con el punto.'
-                                                        ) ?>
-                                                    </li>
-                                                <?php endforeach; ?>
-                                            </ul>
-                                        </details>
+                                        <div class="text-muted">
+                                            <i class="bi bi-telephone me-1 text-primary"></i>
+                                            <strong>Tel:</strong> <?= escapar($punto['telefono']) ?>
+                                        </div>
                                     <?php endif; ?>
                                 </div>
 
-                                <!-- Este bloque se alinea abajo en tarjetas de igual altura. -->
-                                <div class="punto-pie">
-                                    <div class="mb-3">
-                                        <a
-                                            href="/punto-acopio.php?id=<?= (int) $punto['id'] ?>"
-                                            class="btn btn-success w-100"
-                                            aria-label="<?= escapar('Ver detalles de ' . $punto['nombre']) ?>"
-                                        >
-                                            Ver detalles
-                                        </a>
-                                    </div>
-                                    <div class="punto-acciones">
-                                        <a
-                                            href="<?= escapar($mapsUrl) ?>"
-                                            class="btn btn-outline-success"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >
-                                            Buscar en Maps
-                                            <span class="visually-hidden">
-                                                (abre en otra pestaña)
-                                            </span>
-                                        </a>
-
-                                        <?php if ($telefonoValido): ?>
-                                            <a
-                                                href="tel:+506<?= escapar($telefono) ?>"
-                                                class="btn btn-outline-success"
-                                                aria-label="<?= escapar(
-                                                    'Llamar a ' . $punto['nombre']
-                                                ) ?>"
-                                            >
-                                                Llamar
-                                            </a>
-                                        <?php endif; ?>
-
-                                        <?php if ($whatsappValido): ?>
-                                            <a
-                                                href="https://wa.me/<?= escapar($whatsapp) ?>"
-                                                class="btn btn-outline-success"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                            >
-                                                WhatsApp
-                                                <span class="visually-hidden">
-                                                    (abre en otra pestaña)
+                                <div>
+                                    <span class="text-muted d-block mb-1" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">Materiales que recibe:</span>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <?php if (!empty($punto['materiales'])): ?>
+                                            <?php foreach ($punto['materiales'] as $material): ?>
+                                                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 small px-2 py-1" style="font-size: 0.75rem;">
+                                                    <i class="bi bi-check me-0"></i><?= escapar($material['nombre']) ?>
                                                 </span>
-                                            </a>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <span class="text-muted small">Consultar recepción</span>
                                         <?php endif; ?>
                                     </div>
-
-                                    <?php if (esUrlWeb($punto['canal_url'])): ?>
-                                        <a
-                                            href="<?= escapar($punto['canal_url']) ?>"
-                                            class="punto-enlace"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >
-                                            <?= escapar(
-                                                $punto['canal_etiqueta']
-                                                ?: 'Sitio de la organización'
-                                            ) ?>
-                                            <span class="visually-hidden">
-                                                (abre en otra pestaña)
-                                            </span>
-                                        </a>
-                                    <?php endif; ?>
-
-                                    <div class="punto-fuente">
-                                        <?php if (esUrlWeb($punto['fuente_url'])): ?>
-                                            <a
-                                                href="<?= escapar($punto['fuente_url']) ?>"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                            >
-                                                Fuente de información
-                                                <span class="visually-hidden">
-                                                    (abre en otra pestaña)
-                                                </span>
-                                            </a>
-                                        <?php endif; ?>
-
-                                        <?php if ($fechaConsulta): ?>
-                                            <span>
-                                                Consultada el
-                                                <?= $fechaConsulta->format('d/m/Y') ?>.
-                                            </span>
-                                        <?php endif; ?>
-                                    </div>
-
-                                    <p class="punto-aviso">
-                                        Confirma la atención antes de visitar.
-                                        La ilustración no representa el lugar real.
-                                    </p>
                                 </div>
                             </div>
-                        </article>
+
+                            <div class="p-3 bg-light border-top mt-auto text-center">
+                                <a href="/punto-acopio.php?id=<?= (int) $punto['id'] ?>" class="btn btn-outline-success btn-sm px-4 fw-semibold rounded-pill">
+                                    <i class="bi bi-eye me-1"></i> Ver Ficha Técnica
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 <?php endforeach; ?>
+            </div>
+
+            <!-- Sección inferior institucional -->
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 p-md-5 mt-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <h3 class="h5 fw-bold text-dark mb-2">¿Gestionas un nuevo centro de acopio en Cartago?</h3>
+                        <p class="text-muted small mb-0">Si eres representante de una organización municipal o comunitaria y deseas incorporar tu punto de recolección al directorio oficial del proyecto, contáctanos.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="/contacto.php" class="btn btn-outline-success rounded-pill px-4 py-2 fw-semibold">
+                            Solicitar Inclusión
+                        </a>
+                    </div>
+                </div>
             </div>
         <?php endif; ?>
     <?php endif; ?>
 </section>
 
-<?php
-require_once __DIR__ . '/views/layouts/footer.php';
-?>
+<?php require_once __DIR__ . '/views/layouts/footer.php'; ?>

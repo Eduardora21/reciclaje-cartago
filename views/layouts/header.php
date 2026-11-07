@@ -1,6 +1,4 @@
 <?php
-
-// Iniciamos la sesión antes de enviar HTML para reconocer el acceso de administración.
 require_once __DIR__ . '/../../config/autenticacion.php';
 
 $tituloPagina = $tituloPagina ?? 'Reciclaje Cartago';
@@ -17,63 +15,79 @@ $versionCss = (int) filemtime(__DIR__ . '/../../public/css/styles.css');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($tituloPagina, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
 
-    <!-- Símbolo del proyecto que aparece en la pestaña del navegador. -->
     <link rel="icon" type="image/png" href="/public/img/logo.png">
 
-    <!-- Bootstrap proporciona la distribución y el menú para celulares. -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap 5 CSS y Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- La versión cambia al guardar el CSS para evitar mostrar estilos anteriores. -->
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos personalizados -->
     <link rel="stylesheet" href="/public/css/styles.css?v=<?= $versionCss ?>">
 </head>
-<body class="d-flex flex-column min-vh-100">
-    <a class="visually-hidden-focusable position-absolute bg-white p-3" href="#contenido-principal">
-        Ir al contenido principal
-    </a>
+<body class="d-flex flex-column min-vh-100 bg-light">
 
-    <!-- Navegación compartida por las páginas del sitio. -->
-    <header class="border-bottom bg-white sticky-top">
-        <nav class="navbar navbar-expand-lg py-3" aria-label="Navegación principal">
-            <div class="container">
-                <a class="navbar-brand text-success fw-bold d-flex align-items-center gap-2" href="/">
-                    <img src="/public/img/logo.png" alt="" width="44" height="44" style="object-fit: contain;">
-                    <span>Reciclaje Cartago</span>
-                </a>
+<!-- Barra institucional superior -->
+<div class="barra-institucional py-1 bg-dark text-white-50 small border-bottom border-secondary border-opacity-25">
+    <div class="container d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-geo-alt-fill text-success me-1"></i> Cantón de Cartago, Costa Rica</span>
+        <span>Plataforma Ciudadana de Gestión Ambiental</span>
+    </div>
+</div>
 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
-                        aria-expanded="false" aria-label="Abrir o cerrar el menú">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+<!-- Navegación principal -->
+<header class="navbar navbar-expand-lg navbar-white bg-white shadow-sm sticky-top border-bottom">
+    <div class="container py-1">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-success" href="/">
+            <img src="/public/img/logo.png" alt="Logo Reciclaje Cartago" width="36" height="36" class="rounded">
+            <span class="fs-5 tracking-tight text-dark">Reciclaje<span class="text-success">Cartago</span></span>
+        </a>
 
-                <div class="collapse navbar-collapse" id="menuPrincipal">
-                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-                        <li class="nav-item">
-                            <a class="nav-link <?= $esInicio ? 'active fw-bold' : '' ?>" href="/"
-                               <?= $esInicio ? 'aria-current="page"' : '' ?>>Inicio</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link <?= $esCatalogo ? 'active fw-bold' : '' ?>" href="/puntos-acopio.php"
-                               <?= $rutaActual === '/puntos-acopio.php' ? 'aria-current="page"' : '' ?>>Puntos de acopio</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/#como-funciona">Cómo funciona</a>
-                        </li>
-                        <li class="nav-item mt-2 mt-lg-0">
-                            <a class="btn btn-success" href="/#guia-reciclaje">Cómo separar</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link <?= $esAdministracion ? 'active fw-bold' : '' ?>"
-                               href="<?= adminEnSesion() ? '/admin/index.php' : '/admin/login.php' ?>"
-                               <?= in_array($rutaActual, ['/admin/index.php', '/admin/login.php'], true) ? 'aria-current="page"' : '' ?>>
-                                <?= adminEnSesion() ? 'Panel' : 'Administración' ?>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal" aria-controls="navPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-    <!-- Aquí se inserta el contenido particular de cada página. -->
-    <main id="contenido-principal" class="flex-grow-1">
+        <div class="collapse navbar-collapse" id="navPrincipal">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <li class="nav-item">
+                    <a class="nav-link <?= $esInicio ? 'active fw-semibold text-success' : 'text-secondary' ?>" href="/">
+                        <i class="bi bi-house-door me-1"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= $esCatalogo ? 'active fw-semibold text-success' : 'text-secondary' ?>" href="/puntos-acopio.php">
+                        <i class="bi bi-recycle me-1"></i> Puntos de Acopio
+                    </a>
+                </li>
+
+                <?php if (adminEnSesion()): ?>
+                    <li class="nav-item">
+                        <a class="nav-link <?= $esAdministracion ? 'active fw-semibold text-success' : 'text-secondary' ?>" href="/admin/index.php">
+                            <i class="bi bi-speedometer2 me-1"></i> Panel Admin
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <form action="/admin/logout.php" method="post" class="d-inline">
+                            <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
+                            <button type="submit" class="btn btn-sm btn-outline-danger px-3 rounded-pill">
+                                <i class="bi bi-box-arrow-right me-1"></i> Salir
+                            </button>
+                        </form>
+                    </li>
+                <?php else: ?>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-sm btn-success px-3 rounded-pill text-white fw-semibold" href="/admin/login.php">
+                            <i class="bi bi-shield-lock me-1"></i> Acceso Funcionario
+                        </a>
+                    </li>
+                <?php endif; ?>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main class="flex-grow-1">

@@ -1,11 +1,38 @@
 /*
  * Funcionalidades compartidas del sitio.
- * Cada apartado se activa solo si sus elementos están en la página.
+ * Cada apartado se activa solo si sus elementos están presentes en la página actual.
  */
 document.addEventListener('DOMContentLoaded', () => {
+
+    /* ==========================================================================
+       1. Filtro interactivo en tiempo real (Panel de Administración)
+       ========================================================================== */
+    const inputFiltro = document.getElementById('filtroPuntos');
+    const filasPuntos = document.querySelectorAll('#tablaPuntos tbody tr');
+
+    if (inputFiltro && filasPuntos.length > 0) {
+        inputFiltro.addEventListener('input', () => {
+            const termino = inputFiltro.value.toLowerCase().trim();
+
+            filasPuntos.forEach((fila) => {
+                const nombre = fila.querySelector('.item-nombre')?.textContent.toLowerCase() || '';
+                const direccion = fila.querySelector('.item-direccion')?.textContent.toLowerCase() || '';
+
+                if (nombre.includes(termino) || direccion.includes(termino)) {
+                    fila.style.display = '';
+                } else {
+                    fila.style.display = 'none';
+                }
+            });
+        });
+    }
+
+    /* ==========================================================================
+       2. Gestión del Formulario de Contacto y Sugerencias Ciudadanas
+       ========================================================================== */
     const formulario = document.getElementById('formulario-contacto');
 
-    // Las otras páginas pueden cargar este archivo sin tener el formulario.
+    // Si la página en curso no cuenta con formulario de contacto, detenemos aquí el bloque
     if (!formulario) {
         return;
     }

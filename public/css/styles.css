@@ -1,427 +1,158 @@
-/* Paleta compartida por todas las páginas. */
 :root {
-    --verde-principal: #146c43;
-    --verde-oscuro: #0f5132;
-    --verde-suave: #eaf5ee;
-    --texto-principal: #24352b;
-    --texto-secundario: #526259;
-    --borde-suave: #dce7df;
-}
-
-/* Apariencia general y navegación entre secciones. */
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 110px;
+    --bs-primary: #198754;
+    --bs-primary-rgb: 25, 135, 84;
+    --rc-verde-oscuro: #0f5132;
+    --rc-verde-suave: #e8f5e9;
+    --rc-gris-fondo: #f8fafc;
+    --rc-borde: #e2e8f0;
 }
 
 body {
-    background-color: #f8faf9;
-    color: var(--texto-principal);
-    line-height: 1.65;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--rc-gris-fondo) !important;
+    color: #334155;
+    -webkit-font-smoothing: antialiased;
 }
 
-section[id],
-main[id] {
-    scroll-margin-top: 110px;
+/* Barra superior */
+.barra-institucional {
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
 }
 
-/* Encabezado compartido. */
-.navbar-brand {
-    font-size: 1.15rem;
+/* Header & Nav */
+.navbar-brand span {
+    letter-spacing: -0.02em;
 }
 
-.navbar-brand img {
-    flex-shrink: 0;
+.nav-link {
+    font-size: 0.925rem;
+    padding: 0.5rem 0.85rem !important;
+    transition: color 0.15s ease-in-out;
 }
 
-.navbar .nav-link {
-    color: var(--texto-secundario);
-    font-weight: 500;
+.nav-link:hover {
+    color: var(--bs-primary) !important;
 }
 
-.navbar .nav-link:hover,
-.navbar .nav-link:focus-visible,
-.navbar .nav-link.active {
-    color: var(--verde-principal);
+/* Tarjetas y Contenedores */
+.tarjeta-servicio, .card-moderna {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--rc-borde);
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Botones principales y secundarios. */
-.btn-success {
-    --bs-btn-bg: var(--verde-principal);
-    --bs-btn-border-color: var(--verde-principal);
-    --bs-btn-hover-bg: var(--verde-oscuro);
-    --bs-btn-hover-border-color: var(--verde-oscuro);
-    --bs-btn-active-bg: var(--verde-oscuro);
-    --bs-btn-active-border-color: var(--verde-oscuro);
+.tarjeta-servicio:hover, .card-moderna:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
 }
 
-.btn-outline-success {
-    --bs-btn-color: var(--verde-principal);
-    --bs-btn-border-color: var(--verde-principal);
-    --bs-btn-hover-bg: var(--verde-principal);
-    --bs-btn-hover-border-color: var(--verde-principal);
-    --bs-btn-active-bg: var(--verde-oscuro);
-    --bs-btn-active-border-color: var(--verde-oscuro);
-}
-
-.btn {
-    border-radius: 0.65rem;
-    font-weight: 600;
-}
-
-.btn-lg {
-    padding: 0.85rem 1.5rem;
-    font-size: 1rem;
-}
-
-/* Presentación de inicio. */
-.inicio-presentacion {
-    background-color: var(--verde-suave);
-    padding: 5rem 0;
-}
-
-.inicio-presentacion h1 {
-    max-width: 750px;
-    color: var(--verde-principal);
-    font-size: clamp(2rem, 5vw, 3.25rem);
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.035em;
-}
-
-.inicio-presentacion .lead {
-    max-width: 650px;
-    color: var(--texto-secundario);
-}
-
-/* Tarjetas informativas de la página de inicio. */
-.tarjeta-servicio {
-    height: 100%;
-    padding: 2rem;
-    background-color: #ffffff;
-    border: 1px solid var(--borde-suave);
-    border-radius: 1rem;
-    box-shadow: 0 4px 16px rgba(15, 81, 50, 0.04);
-}
-
-.tarjeta-servicio h3 {
-    margin-bottom: 0.85rem;
-    color: var(--verde-principal);
-    font-size: 1.25rem;
-    font-weight: 700;
-}
-
-.tarjeta-servicio p {
-    margin-bottom: 0;
-    color: var(--texto-secundario);
-}
-
-#servicios h2,
-#como-funciona h2,
-#guia-reciclaje h2 {
-    font-size: clamp(1.6rem, 3vw, 2rem);
-    letter-spacing: -0.025em;
-}
-
-/* Encabezado del directorio. */
-.catalogo-presentacion {
-    padding: 3.5rem 0;
-    background-color: var(--verde-suave);
-    border-bottom: 1px solid var(--borde-suave);
-}
-
+/* Etiquetas */
 .catalogo-etiqueta {
-    margin-bottom: 0.65rem;
-    color: var(--verde-principal);
-    font-size: 0.9rem;
+    display: inline-block;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
     text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--bs-primary);
+    background-color: var(--rc-verde-suave);
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+}
+
+/* Presentación tipo Hero */
+.catalogo-presentacion {
+    background: linear-gradient(180deg, #ffffff 0%, var(--rc-gris-fondo) 100%);
+    padding: 3.5rem 0 2.5rem;
+    border-bottom: 1px solid var(--rc-borde);
 }
 
 .catalogo-presentacion h1 {
-    max-width: 850px;
-    margin-bottom: 1rem;
-    color: var(--verde-oscuro);
-    font-size: clamp(2rem, 4vw, 2.8rem);
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.035em;
+    color: #0f172a;
+    letter-spacing: -0.03em;
 }
 
 .catalogo-descripcion {
-    max-width: 760px;
-    color: var(--texto-secundario);
-    font-size: 1.05rem;
+    font-size: 1.1rem;
+    color: #64748b;
+    max-width: 650px;
 }
 
-.catalogo-contador {
-    display: inline-block;
-    padding: 0.35rem 0.85rem;
-    background-color: #ffffff;
-    border: 1px solid var(--borde-suave);
-    border-radius: 2rem;
-    color: var(--verde-principal);
-    font-size: 0.85rem;
+/* Tablas */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table thead th {
+    background-color: #f8fafc;
+    color: #475569;
     font-weight: 600;
+    font-size: 0.825rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--rc-borde);
+    padding: 0.85rem 1rem;
 }
 
-/* Panel de búsqueda y resultados. */
-.catalogo-filtros {
-    padding: 1.5rem;
-    background-color: #ffffff;
-    border: 1px solid var(--borde-suave);
-    border-radius: 1rem;
+.table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
 }
 
-.catalogo-filtros .form-control,
-.catalogo-filtros .form-select {
-    min-height: 44px;
-    border-color: #bdcfc3;
-    border-radius: 0.65rem;
+/* Formularios */
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.95rem;
 }
 
-.catalogo-filtros .form-control:focus,
-.catalogo-filtros .form-select:focus {
-    border-color: var(--verde-principal);
-    box-shadow: 0 0 0 0.2rem rgba(20, 108, 67, 0.15);
+.form-control:focus, .form-select:focus {
+    border-color: #86efac;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.15);
 }
 
-.catalogo-resultados {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin: 2rem 0 1.25rem;
+.btn-success {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 0.6rem 1.25rem;
 }
 
-.catalogo-vacio {
-    padding: 3rem 1.5rem;
-    background-color: #ffffff;
-    border: 1px solid var(--borde-suave);
-    border-radius: 1rem;
-    text-align: center;
+.btn-success:hover {
+    background-color: var(--rc-verde-oscuro);
+    border-color: var(--rc-verde-oscuro);
 }
 
-/* Tarjetas del directorio con imagen a todo el ancho. */
-.punto-tarjeta {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow: hidden;
-    background-color: #ffffff;
-    border: 1px solid var(--borde-suave);
-    border-radius: 1rem;
-    box-shadow: 0 6px 20px rgba(15, 81, 50, 0.05);
+/* Ajustes de portada y profundidad */
+.hero-inicio {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
 }
 
-.punto-imagen {
-    position: relative;
-    background-color: var(--verde-suave);
+.tarjeta-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.punto-imagen img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
+.tarjeta-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04) !important;
 }
 
-.punto-imagen figcaption {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    padding: 0.2rem 0.6rem;
-    background-color: rgba(255, 255, 255, 0.95);
-    border-radius: 0.4rem;
-    color: var(--texto-principal);
-    font-size: 0.7rem;
+.tracking-tight {
+    letter-spacing: -0.025em;
 }
 
-/* El cuerpo flexible permite alinear los botones al final. */
-.punto-contenido {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-    padding: 1.5rem;
+.tracking-wide {
+    letter-spacing: 0.05em;
 }
 
-.punto-tipo {
-    align-self: flex-start;
-    margin-bottom: 0.85rem;
-    padding: 0.25rem 0.7rem;
-    background-color: var(--verde-suave);
-    border-radius: 2rem;
-    color: var(--verde-oscuro);
-    font-size: 0.75rem;
-    font-weight: 700;
-}
-
-.punto-tipo-campana {
-    background-color: #fff3d9;
-    color: #765318;
-}
-
-.punto-titulo {
-    margin-bottom: 1.25rem;
-    color: var(--verde-oscuro);
-    font-size: 1.2rem;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-.punto-datos {
-    margin-bottom: 1.25rem;
-    font-size: 0.9rem;
-}
-
-.punto-datos dt {
-    margin-bottom: 0.15rem;
-    font-weight: 600;
-}
-
-.punto-datos dd {
-    margin-bottom: 1rem;
-    color: var(--texto-secundario);
-}
-
-.punto-datos dd:last-child {
-    margin-bottom: 0;
-}
-
-/* Etiquetas compactas de materiales. */
-.lista-materiales {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    padding: 0;
-    margin-bottom: 1rem;
-    list-style: none;
-}
-
-.lista-materiales li {
-    padding: 0.25rem 0.6rem;
-    background-color: #f3f6f4;
-    border: 1px solid var(--borde-suave);
-    border-radius: 0.5rem;
-    color: var(--texto-secundario);
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
-.punto-condiciones {
-    margin-bottom: 1.5rem;
-    color: var(--texto-secundario);
-}
-
-.punto-condiciones summary {
-    color: var(--verde-principal);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-/* Contactos y referencias de cada tarjeta. */
-.punto-pie {
-    margin-top: auto;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--borde-suave);
-}
-
-.punto-acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.punto-acciones .btn {
-    padding: 0.55rem 0.8rem;
-    font-size: 0.85rem;
-}
-
-.punto-enlace {
-    display: inline-block;
-    margin-top: 1rem;
-    color: var(--verde-principal);
-    font-size: 0.85rem;
-    overflow-wrap: anywhere;
-}
-
-.punto-fuente {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    margin-top: 1rem;
-    color: var(--texto-secundario);
-    font-size: 0.75rem;
-}
-
-.punto-fuente a {
-    color: var(--verde-principal);
-}
-
-.punto-aviso {
-    margin: 0.75rem 0 0;
-    color: var(--texto-secundario);
-    font-size: 0.75rem;
-}
-
-/* Accesibilidad del enlace para saltar al contenido. */
-.visually-hidden-focusable:focus {
-    z-index: 1100;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
-
-/* Ajustamos espacios y tipografía en celulares. */
-@media (max-width: 575.98px) {
-    .inicio-presentacion,
-    .catalogo-presentacion {
-        padding: 2.5rem 0;
-    }
-
-    .navbar-brand {
-        font-size: 1rem;
-    }
-
-    .tarjeta-servicio,
-    .catalogo-filtros,
-    .punto-contenido {
-        padding: 1.25rem;
-    }
-
-    .catalogo-resultados {
-        align-items: flex-start;
-    }
-}
-
-
-/* Ruta de navegación discreta sobre el título de la ficha. */
-.catalogo-presentacion .breadcrumb {
-    --bs-breadcrumb-divider: '›';
-    font-size: 0.85rem;
-}
-
-.catalogo-presentacion .breadcrumb-item a {
-    color: var(--texto-secundario) !important;
-    text-decoration: none;
-}
-
-.catalogo-presentacion .breadcrumb-item a:hover {
-    color: var(--verde-principal) !important;
-    text-decoration: underline;
-}
-
-.catalogo-presentacion .breadcrumb-item.active {
-    color: var(--verde-oscuro);
-    font-weight: 600;
-}
-
-.catalogo-presentacion .breadcrumb-item + .breadcrumb-item::before {
-    color: var(--texto-secundario);
+.max-w-700 {
+    max-width: 700px;
 }
