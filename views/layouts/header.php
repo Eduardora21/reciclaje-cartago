@@ -5,7 +5,6 @@ $tituloPagina = $tituloPagina ?? 'Reciclaje Cartago';
 $rutaActual = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $esInicio = $rutaActual === '/' || $rutaActual === '/index.php';
 $esCatalogo = in_array($rutaActual, ['/puntos-acopio.php', '/punto-acopio.php'], true);
-$esAdministracion = str_starts_with($rutaActual ?? '', '/admin/');
 $versionCss = (int) filemtime(__DIR__ . '/../../public/css/styles.css');
 ?>
 <!DOCTYPE html>
@@ -63,28 +62,6 @@ $versionCss = (int) filemtime(__DIR__ . '/../../public/css/styles.css');
                         <i class="bi bi-recycle me-1"></i> Puntos de Acopio
                     </a>
                 </li>
-
-                <?php if (adminEnSesion()): ?>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $esAdministracion ? 'active fw-semibold text-success' : 'text-secondary' ?>" href="/admin/index.php">
-                            <i class="bi bi-speedometer2 me-1"></i> Panel Admin
-                        </a>
-                    </li>
-                    <li class="nav-item ms-lg-2">
-                        <form action="/admin/logout.php" method="post" class="d-inline">
-                            <input type="hidden" name="csrf" value="<?= tokenCsrf() ?>">
-                            <button type="submit" class="btn btn-sm btn-outline-danger px-3 rounded-pill">
-                                <i class="bi bi-box-arrow-right me-1"></i> Salir
-                            </button>
-                        </form>
-                    </li>
-                <?php else: ?>
-                    <li class="nav-item ms-lg-2">
-                        <a class="btn btn-sm btn-success px-3 rounded-pill text-white fw-semibold" href="/admin/login.php">
-                            <i class="bi bi-shield-lock me-1"></i> Acceso Funcionario
-                        </a>
-                    </li>
-                <?php endif; ?>
             </ul>
         </div>
     </div>
