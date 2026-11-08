@@ -156,3 +156,85 @@ body {
 .max-w-700 {
     max-width: 700px;
 }
+
+/* ==========================================
+   AJUSTES GLOBALES PARA MODO OSCURO
+   ========================================== */
+[data-bs-theme="dark"] body {
+    background-color: #121619 !important;
+    color: #e9ecef !important;
+}
+
+/* Forzar header, navbar y barras institucionales a modo oscuro absoluto */
+[data-bs-theme="dark"] header,
+[data-bs-theme="dark"] .navbar,
+[data-bs-theme="dark"] .barra-institucional,
+[data-bs-theme="dark"] footer {
+    background-color: #1a1f24 !important;
+    background: #1a1f24 !important;
+    border-color: #2b3035 !important;
+    color: #e9ecef !important;
+}
+
+[data-bs-theme="dark"] .navbar-nav .nav-link,
+[data-bs-theme="dark"] .text-dark {
+    color: #f8f9fa !important;
+}
+
+[data-bs-theme="dark"] .text-secondary {
+    color: #adb5bd !important;
+}
+
+/* Tarjetas y contenedores */
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .bg-white,
+[data-bs-theme="dark"] .bg-light {
+    background-color: #1e242b !important;
+    border-color: #2b3035 !important;
+    color: #e9ecef !important;
+}
+
+[data-bs-theme="dark"] .card-title,
+[data-bs-theme="dark"] h1, 
+[data-bs-theme="dark"] h2, 
+[data-bs-theme="dark"] h3, 
+[data-bs-theme="dark"] h4, 
+[data-bs-theme="dark"] h5, 
+[data-bs-theme="dark"] h6 {
+    color: #ffffff !important;
+}
+
+/* Bordes generales */
+[data-bs-theme="dark"] .border,
+[data-bs-theme="dark"] .border-top,
+[data-bs-theme="dark"] .border-bottom {
+    border-color: #2b3035 !important;
+}
+
+/* Blindaje total para el texto del logotipo en modo oscuro */
+[data-bs-theme="dark"] .navbar-brand span,
+[data-bs-theme="dark"] .navbar-brand .text-dark {
+    color: #f8f9fa !important;
+}
+
+[data-bs-theme="dark"] .navbar-brand .text-success {
+    color: #198754 !important;
+}
+
+/* Blindaje definitivo contra text-dark en modo oscuro */
+[data-bs-theme="dark"] .hero-inicio h1,
+[data-bs-theme="dark"] .hero-inicio .text-dark,
+[data-bs-theme="dark"] h1.text-dark,
+[data-bs-theme="dark"] h2.text-dark,
+[data-bs-theme="dark"] h3.text-dark {
+    color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .hero-inicio p,
+[data-bs-theme="dark"] .hero-inicio .text-secondary {
+    color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .hero-inicio {
+    background: #1e242b !important;
+}

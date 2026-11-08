@@ -5,6 +5,7 @@ $tituloPagina = $tituloPagina ?? 'Reciclaje Cartago';
 $rutaActual = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $esInicio = $rutaActual === '/' || $rutaActual === '/index.php';
 $esCatalogo = in_array($rutaActual, ['/puntos-acopio.php', '/punto-acopio.php'], true);
+$esBlog = in_array($rutaActual, ['/blog.php', '/articulo.php'], true);
 $versionCss = (int) filemtime(__DIR__ . '/../../public/css/styles.css');
 ?>
 <!DOCTYPE html>
@@ -27,6 +28,14 @@ $versionCss = (int) filemtime(__DIR__ . '/../../public/css/styles.css');
 
     <!-- Estilos personalizados -->
     <link rel="stylesheet" href="/public/css/styles.css?v=<?= $versionCss ?>">
+
+    <!-- Script crítico para aplicar el tema de inmediato -->
+    <script>
+        (function() {
+            const temaGuardado = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', temaGuardado);
+        })();
+    </script>
 </head>
 <body class="d-flex flex-column min-vh-100 bg-light">
 
@@ -39,7 +48,12 @@ $versionCss = (int) filemtime(__DIR__ . '/../../public/css/styles.css');
 </div>
 
 <!-- Navegación principal -->
-<header class="navbar navbar-expand-lg navbar-white bg-white shadow-sm sticky-top border-bottom">
+<header class="navbar navbar-expand-lg shadow-sm sticky-top border-bottom bg-body" id="headerPrincipal">
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.getElementById('headerPrincipal').setAttribute('data-bs-theme', 'dark');
+        }
+    </script>
     <div class="container py-1">
         <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-success" href="/">
             <img src="/public/img/logo.png" alt="Logo Reciclaje Cartago" width="36" height="36" class="rounded">
@@ -61,6 +75,17 @@ $versionCss = (int) filemtime(__DIR__ . '/../../public/css/styles.css');
                     <a class="nav-link <?= $esCatalogo ? 'active fw-semibold text-success' : 'text-secondary' ?>" href="/puntos-acopio.php">
                         <i class="bi bi-recycle me-1"></i> Puntos de Acopio
                     </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= $esBlog ? 'active fw-semibold text-success' : 'text-secondary' ?>" href="/blog.php">
+                        <i class="bi bi-journal-richtext me-1"></i> Blog Verde
+                    </a>
+                </li>
+                <!-- Botón Interruptor Modo Oscuro / Claro -->
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <button id="btnModoOscuro" class="btn btn-sm btn-outline-secondary rounded-pill px-3 d-flex align-items-center gap-1 w-100 justify-content-center" title="Cambiar modo de vista">
+                        <i id="iconoTema" class="bi bi-moon-stars"></i> <span class="d-lg-none ms-1">Tema Oscuro</span>
+                    </button>
                 </li>
             </ul>
         </div>

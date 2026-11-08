@@ -55,5 +55,34 @@
 include_once __DIR__ . '/../../includes/asistente-ia.php';
 ?>
 
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const btnTema = document.getElementById('btnModoOscuro');
+        const iconoTema = document.getElementById('iconoTema');
+        const htmlElement = document.documentElement;
+
+        // Cargar preferencia guardada previamente
+        const temaGuardado = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-bs-theme', temaGuardado);
+        actualizarIcono(temaGuardado);
+
+        btnTema.addEventListener('click', function() {
+            const temaActual = htmlElement.getAttribute('data-bs-theme');
+            const nuevoTema = temaActual === 'dark' ? 'light' : 'dark';
+
+            htmlElement.setAttribute('data-bs-theme', nuevoTema);
+            localStorage.setItem('theme', nuevoTema);
+            actualizarIcono(nuevoTema);
+        });
+
+        function actualizarIcono(tema) {
+            if (tema === 'dark') {
+                iconoTema.className = 'bi bi-sun-fill text-warning';
+            } else {
+                iconoTema.className = 'bi bi-moon-stars';
+            }
+        }
+    });
+</script>
 </body>
 </html>

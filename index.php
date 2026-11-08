@@ -32,7 +32,7 @@ require_once __DIR__ . '/views/layouts/header.php';
 </style>
 
 <!-- 1. Hero Section con profundidad y tarjetas flotantes -->
-<section class="hero-inicio py-5 border-bottom bg-white">
+<section class="hero-inicio py-5 border-bottom">    
     <div class="container py-lg-4">
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
@@ -40,13 +40,13 @@ require_once __DIR__ . '/views/layouts/header.php';
                     <i class="bi bi-geo-alt-fill"></i> Cartago Sostenible
                 </div>
                 
-                <h1 class="fw-bold text-dark mb-3 tracking-tight" style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2;">
-                    Hacia un Cartago más limpio con <span class="text-success">gestión inteligente</span> de residuos
-                </h1>
-                
-                <p class="text-secondary fs-6 mb-4 pe-lg-4" style="line-height: 1.6;">
-                    Ubica centros de acopio autorizados, consulta calendarios de campañas móviles y aprende la clasificación adecuada de materiales para proteger nuestro cantón.
-                </p>
+                <h1 class="fw-bold mb-3 tracking-tight" style="font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; color: var(--bs-body-color, #212529) !important;">
+    Hacia un Cartago más limpio con <span class="text-success">gestión inteligente</span> de residuos
+</h1>
+
+<p class="fs-6 mb-4 pe-lg-4" style="line-height: 1.6; color: var(--bs-secondary-color, #6c757d) !important;">
+    Ubica centros de acopio autorizados, consulta calendarios de campañas móviles y aprende la clasificación adecuada de materiales para proteger nuestro cantón.
+</p>
 
                 <!-- Barra de acción rápida -->
                 <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
@@ -86,7 +86,7 @@ require_once __DIR__ . '/views/layouts/header.php';
                 <div class="posicion-relativa">
                     <div class="card border-0 shadow-sm rounded-4 overflow-hidden p-2 bg-white">
                         <img
-                            src="/public/img/reciclaje-inicio.png"
+                            src="/public/img/cartago-costa-rica.jpg"
                             alt="Contenedores de reciclaje clasificados"
                             class="img-fluid rounded-3"
                             fetchpriority="high"
@@ -292,6 +292,79 @@ require_once __DIR__ . '/views/layouts/header.php';
                         <h4 class="h6 fw-bold text-dark mb-0">Aluminio y Hojalata</h4>
                     </div>
                     <p class="small text-muted mb-0">Latas de refresco y conservas limpias, escurridas y ligeramente aplastadas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección de Artículos Destacados del Blog -->
+<section class="py-5 bg-white border-top">
+    <div class="container py-3">
+        <div class="row align-items-center mb-4">
+            <div class="col-md-8">
+                <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-semibold mb-2">
+                    <i class="bi bi-star-fill me-1"></i> Destacados
+                </span>
+                <h2 class="fw-bold text-dark mb-1">Aprende a reciclar mejor</h2>
+                <p class="text-secondary mb-0">Explora nuestras guías rápidas y consejos ambientales para aplicar en el hogar.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a href="/blog.php" class="btn btn-outline-success rounded-pill px-4 fw-semibold">
+                    Ver todo el Blog <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Destacado 1 -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-light">
+                    <div style="height: 180px; overflow: hidden;">
+                        <img src="public/img/blog-1.jpg" alt="Separación en casa" class="w-100 h-100 object-fit-cover">
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="text-muted small mb-2"><i class="bi bi-calendar3 me-1 text-success"></i> 15 de Octubre, 2026</div>
+                        <h5 class="card-title fw-bold text-dark fs-6 mb-2">Guía definitiva: ¿Cómo separar los residuos en casa sin morir en el intento?</h5>
+                        <p class="card-text text-secondary small flex-grow-1 mb-3">Aprende los errores más comunes al reciclar y cómo organizar tus recipientes en la cocina.</p>
+                        <a href="/articulo.php?id=1" class="btn btn-success rounded-pill btn-sm fw-semibold w-100">
+                            Leer guía <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Destacado 2 -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-light">
+                    <div style="height: 180px; overflow: hidden;">
+                        <img src="public/img/blog-2.jpg" alt="Aceite de cocina" class="w-100 h-100 object-fit-cover">
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="text-muted small mb-2"><i class="bi bi-calendar3 me-1 text-success"></i> 22 de Octubre, 2026</div>
+                        <h5 class="card-title fw-bold text-dark fs-6 mb-2">El peligro silencioso: ¿Qué pasa cuando tiras aceite por el fregadero?</h5>
+                        <p class="card-text text-secondary small flex-grow-1 mb-3">Un solo litro de aceite puede contaminar miles de litros de agua. Conoce el impacto ambiental.</p>
+                        <a href="/articulo.php?id=2" class="btn btn-success rounded-pill btn-sm fw-semibold w-100">
+                            Leer guía <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Destacado 3 -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-light">
+                    <div style="height: 180px; overflow: hidden;">
+                        <img src="public/img/blog-3.jpg" alt="Residuos Electrónicos" class="w-100 h-100 object-fit-cover">
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="text-muted small mb-2"><i class="bi bi-calendar3 me-1 text-success"></i> 02 de Noviembre, 2026</div>
+                        <h5 class="card-title fw-bold text-dark fs-6 mb-2">Residuos Electrónicos (E-Waste): ¿Dónde deben entregarse en Cartago?</h5>
+                        <p class="card-text text-secondary small flex-grow-1 mb-3">Celulares viejos, cables y computadoras no deben ir a la basura ordinaria.</p>
+                        <a href="/articulo.php?id=3" class="btn btn-success rounded-pill btn-sm fw-semibold w-100">
+                            Leer guía <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
