@@ -1,16 +1,17 @@
 :root {
-    --bs-primary: #198754;
-    --bs-primary-rgb: 25, 135, 84;
-    --rc-verde-oscuro: #0f5132;
-    --rc-verde-suave: #e8f5e9;
-    --rc-gris-fondo: #f8fafc;
-    --rc-borde: #e2e8f0;
+    --bs-primary: #157347;
+    --bs-primary-rgb: 21, 115, 71;
+    --rc-verde-oscuro: #0d4a2e;
+    --rc-verde-suave: #e6f4ec;
+    --rc-gris-fondo: #f6f7f5;
+    --rc-borde: #dce2dc;
+    --rc-tinta: #1e2923;
 }
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: var(--rc-gris-fondo) !important;
-    color: #334155;
+    color: var(--rc-tinta);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -18,6 +19,9 @@ body {
 .barra-institucional {
     font-size: 0.8125rem;
     letter-spacing: 0.02em;
+    background-color: var(--rc-verde-suave);
+    color: var(--rc-verde-oscuro);
+    border-color: var(--rc-borde) !important;
 }
 
 /* Header & Nav */
@@ -28,11 +32,35 @@ body {
 .nav-link {
     font-size: 0.925rem;
     padding: 0.5rem 0.85rem !important;
-    transition: color 0.15s ease-in-out;
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out;
 }
 
 .nav-link:hover {
     color: var(--bs-primary) !important;
+}
+
+/* Portada editorial asimétrica */
+.hero-editorial {
+    background: linear-gradient(180deg, #ffffff 0%, var(--rc-gris-fondo) 100%);
+    border-bottom: 1px solid var(--rc-borde);
+}
+
+.marco-video-cartago {
+    background: #ffffff;
+    border: 1px solid var(--rc-borde);
+    border-radius: 16px;
+    padding: 0.75rem;
+    box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.14);
+}
+
+.banda-editorial {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--rc-borde);
+}
+
+.banda-suave {
+    background-color: var(--rc-gris-fondo);
+    border-bottom: 1px solid var(--rc-borde);
 }
 
 /* Tarjetas y Contenedores */
@@ -131,18 +159,13 @@ body {
     border-color: var(--rc-verde-oscuro);
 }
 
-/* Ajustes de portada y profundidad */
-.hero-inicio {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-}
-
 .tarjeta-hover {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tarjeta-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 18px -6px rgba(15, 23, 42, 0.08) !important;
 }
 
 .tracking-tight {
@@ -157,6 +180,96 @@ body {
     max-width: 700px;
 }
 
+/* Mejor contraste de texto secundario en modo claro */
+.text-secondary {
+    color: #4b5563 !important;
+}
+
+/* Eliminar el azul/celeste por defecto de Bootstrap en enlaces y pestañas */
+a,
+.btn-link {
+    color: var(--bs-primary);
+}
+
+a:hover,
+.btn-link:hover {
+    color: var(--rc-verde-oscuro);
+}
+
+.pill-filtro-rapido,
+.pill-filtro-rapido span {
+    color: var(--rc-tinta) !important;
+}
+
+.pill-filtro-rapido:hover {
+    border-color: var(--bs-primary) !important;
+}
+
+/* Pestañas interactivas de materiales en verde (en lugar del azul de Bootstrap) */
+#pillsMateriales .nav-link {
+    color: var(--rc-tinta);
+    transition: all 0.15s ease;
+}
+
+#pillsMateriales .nav-link:hover {
+    border-color: var(--bs-primary) !important;
+    color: var(--bs-primary);
+}
+
+#pillsMateriales .nav-link.active {
+    background-color: var(--bs-primary) !important;
+    border-color: var(--bs-primary) !important;
+    color: #ffffff !important;
+}
+
+/* Header en verde (modo claro y modo oscuro) */
+header.header-verde-rc,
+header.header-verde-rc.navbar,
+[data-bs-theme="dark"] header.header-verde-rc,
+[data-bs-theme="dark"] header.header-verde-rc.navbar {
+    background-color: #157347 !important;
+    background-image: linear-gradient(90deg, #0d4a2e 0%, #157347 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 4px 14px -4px rgba(13, 74, 46, 0.35) !important;
+}
+
+header.header-verde-rc .navbar-brand,
+header.header-verde-rc .navbar-brand span,
+header.header-verde-rc .navbar-brand .text-dark,
+[data-bs-theme="dark"] header.header-verde-rc .navbar-brand,
+[data-bs-theme="dark"] header.header-verde-rc .navbar-brand span,
+[data-bs-theme="dark"] header.header-verde-rc .navbar-brand .text-dark {
+    color: #ffffff !important;
+}
+
+header.header-verde-rc .navbar-brand .text-success,
+[data-bs-theme="dark"] header.header-verde-rc .navbar-brand .text-success {
+    color: #fde68a !important;
+}
+
+header.header-verde-rc .nav-link,
+[data-bs-theme="dark"] header.header-verde-rc .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+header.header-verde-rc .nav-link:hover,
+header.header-verde-rc .nav-link.nav-activa,
+[data-bs-theme="dark"] header.header-verde-rc .nav-link:hover,
+[data-bs-theme="dark"] header.header-verde-rc .nav-link.nav-activa {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+header.header-verde-rc #btnModoOscuro {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+header.header-verde-rc .navbar-toggler-icon {
+    filter: invert(1) brightness(200%);
+}
+
 /* ==========================================
    AJUSTES GLOBALES PARA MODO OSCURO
    ========================================== */
@@ -165,9 +278,6 @@ body {
     color: #e9ecef !important;
 }
 
-/* Forzar header, navbar y barras institucionales a modo oscuro absoluto */
-[data-bs-theme="dark"] header,
-[data-bs-theme="dark"] .navbar,
 [data-bs-theme="dark"] .barra-institucional,
 [data-bs-theme="dark"] footer {
     background-color: #1a1f24 !important;
@@ -176,16 +286,26 @@ body {
     color: #e9ecef !important;
 }
 
-[data-bs-theme="dark"] .navbar-nav .nav-link,
+[data-bs-theme="dark"] .hero-editorial,
+[data-bs-theme="dark"] .banda-editorial,
+[data-bs-theme="dark"] .banda-suave {
+    background: #14191d !important;
+    border-color: #2b3035 !important;
+}
+
+[data-bs-theme="dark"] .marco-video-cartago {
+    background: #1e242b;
+    border-color: #2b3035;
+}
+
 [data-bs-theme="dark"] .text-dark {
     color: #f8f9fa !important;
 }
 
 [data-bs-theme="dark"] .text-secondary {
-    color: #adb5bd !important;
+    color: #b0b8c1 !important;
 }
 
-/* Tarjetas y contenedores */
 [data-bs-theme="dark"] .card,
 [data-bs-theme="dark"] .bg-white,
 [data-bs-theme="dark"] .bg-light {
@@ -195,46 +315,142 @@ body {
 }
 
 [data-bs-theme="dark"] .card-title,
-[data-bs-theme="dark"] h1, 
-[data-bs-theme="dark"] h2, 
-[data-bs-theme="dark"] h3, 
-[data-bs-theme="dark"] h4, 
-[data-bs-theme="dark"] h5, 
+[data-bs-theme="dark"] h1,
+[data-bs-theme="dark"] h2,
+[data-bs-theme="dark"] h3,
+[data-bs-theme="dark"] h4,
+[data-bs-theme="dark"] h5,
 [data-bs-theme="dark"] h6 {
     color: #ffffff !important;
 }
 
-/* Bordes generales */
 [data-bs-theme="dark"] .border,
 [data-bs-theme="dark"] .border-top,
 [data-bs-theme="dark"] .border-bottom {
     border-color: #2b3035 !important;
 }
 
-/* Blindaje total para el texto del logotipo en modo oscuro */
-[data-bs-theme="dark"] .navbar-brand span,
-[data-bs-theme="dark"] .navbar-brand .text-dark {
-    color: #f8f9fa !important;
-}
-
-[data-bs-theme="dark"] .navbar-brand .text-success {
-    color: #198754 !important;
-}
-
-/* Blindaje definitivo contra text-dark en modo oscuro */
-[data-bs-theme="dark"] .hero-inicio h1,
-[data-bs-theme="dark"] .hero-inicio .text-dark,
+[data-bs-theme="dark"] .hero-editorial h1,
+[data-bs-theme="dark"] .hero-editorial .text-dark,
 [data-bs-theme="dark"] h1.text-dark,
 [data-bs-theme="dark"] h2.text-dark,
 [data-bs-theme="dark"] h3.text-dark {
     color: #ffffff !important;
 }
 
-[data-bs-theme="dark"] .hero-inicio p,
-[data-bs-theme="dark"] .hero-inicio .text-secondary {
+[data-bs-theme="dark"] .hero-editorial p,
+[data-bs-theme="dark"] .hero-editorial .text-secondary {
     color: #e2e8f0 !important;
 }
 
-[data-bs-theme="dark"] .hero-inicio {
-    background: #1e242b !important;
+[data-bs-theme="dark"] article h3 a {
+    color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .pill-filtro-rapido,
+[data-bs-theme="dark"] .pill-filtro-rapido span {
+    color: #f1f5f9 !important;
+}
+
+[data-bs-theme="dark"] #pillsMateriales .nav-link {
+    color: #e2e8f0;
+}
+
+/* Cinta continua de centros de acopio antes del footer */
+.rc-marquee-seccion {
+    background-color: var(--rc-gris-fondo);
+    border-top: 1px solid var(--rc-borde);
+}
+
+.rc-marquee-viewport {
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.rc-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 1rem;
+    padding: 0.35rem 0;
+    animation: rcMarqueeDesplazar 36s linear infinite;
+}
+
+.rc-marquee-viewport:hover .rc-marquee-track {
+    animation-play-state: paused;
+}
+
+.rc-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 1.15rem;
+    background-color: #ffffff;
+    border: 1px solid var(--rc-borde);
+    border-radius: 999px;
+    color: var(--rc-tinta);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.rc-marquee-item:hover {
+    border-color: var(--bs-primary);
+    color: var(--bs-primary);
+    transform: translateY(-2px);
+}
+
+.rc-marquee-icono {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--rc-verde-suave);
+    color: var(--bs-primary);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+@keyframes rcMarqueeDesplazar {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+[data-bs-theme="dark"] .rc-marquee-seccion {
+    background-color: #14191d;
+    border-top-color: #2b3035;
+}
+
+[data-bs-theme="dark"] .rc-marquee-item {
+    background-color: #1e242b;
+    border-color: #2b3035;
+    color: #f1f5f9;
+}
+
+[data-bs-theme="dark"] .rc-marquee-item:hover {
+    border-color: #2fb373;
+    color: #4ade80;
+}
+
+[data-bs-theme="dark"] .rc-marquee-icono {
+    background-color: rgba(47, 179, 115, 0.16);
+    color: #4ade80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rc-marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        width: auto;
+    }
 }

@@ -1,11 +1,11 @@
 </main>
 
-<footer class="footer-moderno bg-success text-white mt-auto py-5">
+<footer class="footer-moderno footer-verde-rc text-white mt-auto py-5" style="background-color: #157347; background-image: linear-gradient(90deg, #0d4a2e 0%, #157347 100%); color: #ffffff;">
     <div class="container">
         <div class="row g-4 justify-content-between">
             <div class="col-lg-4 col-md-6">
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <img src="/public/img/logo.png" alt="Logo" width="32" height="32">
+                    <img src="/public/img/logo.png" alt="Logo" width="32" height="32" class="rounded-3 bg-white p-1">
                     <h5 class="fw-bold text-white mb-0">Reciclaje<span class="text-warning">Cartago</span></h5>
                 </div>
                 <p class="small text-white-50 mb-3">
@@ -23,7 +23,7 @@
                 <ul class="list-unstyled small mb-0 d-flex flex-column gap-2">
                     <li><a href="/" class="text-decoration-none text-white-50 link-light"><i class="bi bi-chevron-right me-1 small"></i> Portada Principal</a></li>
                     <li><a href="/puntos-acopio.php" class="text-decoration-none text-white-50 link-light"><i class="bi bi-chevron-right me-1 small"></i> Directorio de Acopio</a></li>
-                    <li><a href="/admin/login.php" class="text-decoration-none text-white-50 link-light"><i class="bi bi-chevron-right me-1 small"></i> Portal Administrativo</a></li>
+                    
                 </ul>
             </div>
 
@@ -41,7 +41,7 @@
 
         <div class="d-flex flex-wrap justify-content-between align-items-center small text-white-50">
             <p class="mb-0">&copy; <?= date('Y') ?> Reciclaje Cartago. Municipalidad / Iniciativa Ambiental.</p>
-            <p class="mb-0">Versión 1.2 Prototipo</p>
+            <p class="mb-0">Versión 1.2</p>
         </div>
     </div>
 </footer>

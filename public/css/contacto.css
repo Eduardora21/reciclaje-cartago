@@ -1,86 +1,115 @@
-/* Presentación consistente con el directorio de puntos de acopio. */
+/* Encabezado institucional coherente con el directorio y fichas */
 .contacto-presentacion {
-    padding: 3.5rem 0;
-    background-color: var(--verde-suave);
-    border-bottom: 1px solid var(--borde-suave);
+    padding: 2.75rem 0;
+    background:
+        radial-gradient(circle at 90% 25%, rgba(21, 115, 71, 0.15), transparent 45%),
+        linear-gradient(180deg, #e8f5ee 0%, #f6f7f5 100%);
+    border-bottom: 1px solid var(--rc-borde);
 }
 
 .contacto-etiqueta {
-    margin-bottom: 0.65rem;
-    color: var(--verde-principal);
-    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+    padding: 0.3rem 0.85rem;
+    background-color: #ffffff;
+    border: 1px solid rgba(21, 115, 71, 0.25);
+    border-radius: 999px;
+    color: var(--bs-primary);
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
 }
 
 .contacto-presentacion h1 {
-    margin-bottom: 1rem;
-    color: var(--verde-oscuro);
-    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 0.75rem;
+    color: var(--rc-tinta);
+    font-size: clamp(1.85rem, 3.5vw, 2.5rem);
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.035em;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
 }
 
 .contacto-descripcion {
-    max-width: 720px;
-    color: var(--texto-secundario);
-    font-size: 1.05rem;
+    max-width: 680px;
+    color: #4b5563;
+    font-size: 1.02rem;
+    line-height: 1.6;
 }
 
-/* Información que ayuda a entender el propósito del formulario. */
+/* Panel lateral izquierdo con identidad verde */
 .contacto-informacion {
-    color: var(--texto-secundario);
+    padding: 1.75rem;
+    background-color: var(--rc-verde-suave);
+    border: 1px solid rgba(21, 115, 71, 0.22);
+    border-top: 4px solid var(--bs-primary);
+    border-radius: 1rem;
+    color: var(--rc-tinta);
 }
 
-.contacto-informacion h2,
-.contacto-panel h2 {
-    margin-bottom: 1rem;
-    color: var(--verde-oscuro);
-    font-size: 1.5rem;
+.contacto-informacion h2 {
+    margin-bottom: 0.75rem;
+    color: var(--rc-verde-oscuro);
+    font-size: 1.25rem;
     font-weight: 700;
 }
 
 .contacto-lista {
-    padding-left: 1.25rem;
-    margin: 1.5rem 0;
+    padding-left: 1.15rem;
+    margin: 1.25rem 0;
+    font-size: 0.92rem;
+    color: #374151;
 }
 
 .contacto-lista li {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
 }
 
 .contacto-nota {
-    padding: 1.25rem;
-    background-color: var(--verde-suave);
-    border: 1px solid var(--borde-suave);
+    padding: 1.15rem;
+    background-color: #ffffff;
+    border: 1px solid rgba(21, 115, 71, 0.2);
     border-radius: 0.85rem;
+    font-size: 0.88rem;
+    color: #4b5563;
 }
 
 .contacto-nota h3 {
-    color: var(--verde-oscuro);
-    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    color: var(--bs-primary);
+    font-size: 0.95rem;
     font-weight: 700;
 }
 
-/* Panel principal y campos accesibles. */
+/* Panel principal del formulario */
 .contacto-panel {
-    padding: 2rem;
+    padding: 2.25rem;
     background-color: #ffffff;
-    border: 1px solid var(--borde-suave);
+    border: 1px solid var(--rc-borde);
+    border-top: 4px solid var(--bs-primary);
     border-radius: 1rem;
-    box-shadow: 0 6px 20px rgba(15, 81, 50, 0.05);
+    box-shadow: 0 10px 25px -12px rgba(13, 74, 46, 0.14);
+}
+
+.contacto-panel h2 {
+    margin-bottom: 0.4rem;
+    color: var(--rc-tinta);
+    font-size: 1.4rem;
+    font-weight: 700;
 }
 
 .contacto-panel .form-label {
     font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--rc-tinta);
 }
 
 .contacto-panel .form-control,
 .contacto-panel .form-select {
     min-height: 44px;
-    border-color: #bdcfc3;
+    border-color: #cbd5e1;
     border-radius: 0.65rem;
 }
 
@@ -90,8 +119,8 @@
 
 .contacto-panel .form-control:focus,
 .contacto-panel .form-select:focus {
-    border-color: var(--verde-principal);
-    box-shadow: 0 0 0 0.2rem rgba(20, 108, 67, 0.15);
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(21, 115, 71, 0.16);
 }
 
 .contacto-acciones {
@@ -103,38 +132,99 @@
 
 .contacto-acciones .btn {
     min-height: 44px;
-    padding: 0.65rem 1.1rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
 }
 
 .contacto-estado:not(:empty) {
     margin-top: 1rem;
     padding: 0.85rem 1rem;
-    background-color: var(--verde-suave);
-    border-radius: 0.65rem;
-    color: var(--verde-oscuro);
+    background-color: var(--rc-verde-suave);
+    border: 1px solid rgba(21, 115, 71, 0.25);
+    border-radius: 0.75rem;
+    color: var(--rc-verde-oscuro);
     font-size: 0.9rem;
+    font-weight: 500;
 }
 
 .contacto-alternativa {
     margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--borde-suave);
-    color: var(--texto-secundario);
+    padding: 1rem 1.25rem;
+    background-color: #f8fafc;
+    border: 1px solid var(--rc-borde);
+    border-radius: 0.75rem;
+    color: #4b5563;
     font-size: 0.85rem;
 }
 
 .contacto-alternativa a {
-    color: var(--verde-principal);
+    color: var(--bs-primary);
+    font-weight: 600;
     overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   MODO OSCURO PARA CONTACTO
+   ========================================== */
+[data-bs-theme="dark"] .contacto-presentacion {
+    background:
+        radial-gradient(circle at 90% 25%, rgba(47, 179, 115, 0.16), transparent 45%),
+        linear-gradient(180deg, #17221c 0%, #121619 100%);
+    border-bottom-color: #2b3035;
+}
+
+[data-bs-theme="dark"] .contacto-etiqueta {
+    background-color: rgba(47, 179, 115, 0.14);
+    border-color: rgba(47, 179, 115, 0.3);
+    color: #4ade80;
+}
+
+[data-bs-theme="dark"] .contacto-presentacion h1,
+[data-bs-theme="dark"] .contacto-panel h2,
+[data-bs-theme="dark"] .contacto-panel .form-label {
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .contacto-descripcion,
+[data-bs-theme="dark"] .contacto-lista,
+[data-bs-theme="dark"] .contacto-nota {
+    color: #cbd5e1;
+}
+
+[data-bs-theme="dark"] .contacto-informacion {
+    background-color: rgba(47, 179, 115, 0.08);
+    border-color: rgba(47, 179, 115, 0.25);
+    border-top-color: #2fb373;
+    color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .contacto-informacion h2,
+[data-bs-theme="dark"] .contacto-nota h3 {
+    color: #4ade80;
+}
+
+[data-bs-theme="dark"] .contacto-nota,
+[data-bs-theme="dark"] .contacto-panel,
+[data-bs-theme="dark"] .contacto-alternativa {
+    background-color: #1e242b;
+    border-color: #2b3035;
+}
+
+[data-bs-theme="dark"] .contacto-estado:not(:empty) {
+    background-color: rgba(47, 179, 115, 0.15);
+    border-color: rgba(47, 179, 115, 0.3);
+    color: #86efac;
 }
 
 @media (max-width: 575.98px) {
     .contacto-presentacion {
-        padding: 2.5rem 0;
+        padding: 2rem 0;
     }
 
-    .contacto-panel {
-        padding: 1.25rem;
+    .contacto-panel,
+    .contacto-informacion {
+        padding: 1.35rem;
     }
 
     .contacto-acciones {
